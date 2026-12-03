@@ -1,0 +1,34 @@
+titre: Sauce tomate épaisse pour pizza
+categorie: sauces
+portions: 1
+portion_unite: lot
+temps:
+  cuisson: 65
+tags: [pizza, végétarien]
+
+ingredients:
+  - { id: huile, nom: huile d'olive, quantite: 4, unite: cs }
+  - { id: oignon, nom: oignon, quantite: 1, note: épluché et haché }
+  - { id: ail, nom: gousses d'ail, quantite: 3 }
+  - { id: tomates, nom: grosses boîtes de tomates, quantite: 2 }
+  - { id: concentre, nom: concentré de tomates, quantite: 175, unite: g }
+  - { id: basilic, nom: basilic haché, quantite: 2, unite: cs }
+  - { id: origan, nom: origan haché, quantite: 1, unite: cc }
+  - { id: piment, nom: piment fort, quantite: 1 }
+  - { id: thym, nom: thym séché, quantite: 0.5, unite: cc }
+  - { id: laurier, nom: feuille de laurier, quantite: 1 }
+  - { id: sucre, nom: sucre, quantite: 1, unite: pincée }
+  - { id: sel, nom: sel }
+  - { id: poivre, nom: poivre }
+
+etapes:
+  - titre: Faire revenir
+    texte: Faire chauffer {huile} d'huile d'olive dans une grande poêle, à feu moyen. Ajouter l'oignon et l'ail ; faire revenir 3 minutes, à feu doux.
+    minuteur: 180
+  - titre: Ajouter les tomates
+    texte: Hacher les tomates et les ajouter à la poêle, avec leur jus. Incorporer {concentre} de concentré de tomates et le reste des ingrédients. Bien mélanger.
+  - titre: Réduire
+    texte: Faire cuire la sauce à découvert 1 heure, à feu doux. Remuer de temps en temps. La sauce devrait épaissir.
+    minuteur: 3600
+
+notes: Peut se garder jusqu'à 3 jours au réfrigérateur.

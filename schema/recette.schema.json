@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recette",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["titre", "categorie", "portions", "ingredients", "etapes"],
+  "properties": {
+    "titre": { "type": "string", "minLength": 1 },
+    "categorie": {
+      "enum": ["plats-principaux", "accompagnements", "salades", "sauces", "bases", "petit-dejeuner", "desserts"]
+    },
+    "portions": {
+      "description": "Nombre de portions obtenues avec les quantités indiquées.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "portion_unite": {
+      "description": "Ce que compte « portions » quand ce ne sont pas des personnes (ex. « pizzas de 35 cm », « lot »).",
+      "type": "string",
+      "minLength": 1
+    },
+    "temps": {
+      "description": "Durées en minutes. Ne renseigner que ce qui est connu.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "preparation": { "type": "integer", "minimum": 1 },
+        "cuisson": { "type": "integer", "minimum": 1 },
+        "repos": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9àâçéèêëîïôûùüÿœ-]+$" }
+    },
+    "materiel": {
+      "description": "Matériel spécifique requis par la recette.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "ingredients": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nom"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "nom": {
+            "description": "Nom affiché. Pour un ingrédient compté à l'unité, inclure le nom de l'unité (« gousses d'ail »).",
+            "type": "string",
+            "minLength": 1
+          },
+          "quantite": { "type": "number", "exclusiveMinimum": 0 },
+          "quantite_max": {
+            "description": "Borne haute quand la quantité est une fourchette (« 2 à 3 c. à s. »).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unite": { "enum": ["g", "kg", "ml", "cl", "l", "cc", "cs", "pincée"] },
+          "note": { "type": "string", "minLength": 1 }
+        },
+        "dependentRequired": {
+          "unite": ["quantite"],
+          "quantite_max": ["quantite"]
+        }
+      }
+    },
+    "etapes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["titre", "texte"],
+        "properties": {
+          "titre": { "type": "string", "minLength": 1 },
+          "texte": {
+            "description": "Instruction. {id} insère la quantité (mise à l'échelle) de l'ingrédient correspondant.",
+            "type": "string",
+            "minLength": 1
+          },
+          "minuteur": {
+            "description": "Durée d'attente en secondes.",
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "notes": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "minLength": 1 }
+  }
+}
