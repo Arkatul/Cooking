@@ -1,17 +1,31 @@
 # Recettes
-## Plats Principaux
-[Chili con Carne](./Plats%20Principaux/chili.md)  
-[Pâtes aux 3 fromages](./Plats%20Principaux/3-fromages.md)  
-[Pâtes au Jambon Cru Italien, Petits pois et Gorgonzola](./Plats%20Principaux/pasta-prosciutto.md)  
-[Civet de gibier](./Plats%20Principaux/Rago%C3%BBt%20Sanglier.md)  
-### Pizza
-[Pâte à Pizza](./Plats%20Principaux/Pizza/Pate%20%C3%A0%20Pizza.md)  
-[Sauce tomate](./Plats%20Principaux/Pizza/Sauce%20tomate.md)  
-## Accompagnements
-[Gratin Dauphinois](./Accompagnements/Gratin%20Dauphinois.md)
-## Salades
-[Salade de mâche, betterave et noix](./Salades/Betterave%20et%20Mache.md)  
-## Sauces
-[Cocktail](./Sauces/Cocktail.md)
-## Petit Déjeuner
-[Granola Maison à l'Air Fryer](./Petit%20D%C3%A9jeuner/granola.md)
+
+Recettes de cuisine en YAML structuré, publiées sous forme de dashboard de
+consultation : **<https://arkatul.github.io/Cooking/>**
+
+Le dashboard permet de chercher une recette par titre, ingrédient ou tag, de
+filtrer par catégorie, d'adapter les quantités au nombre de portions et de
+lancer les minuteurs des étapes.
+
+## Organisation
+
+| Chemin | Rôle |
+|---|---|
+| `recettes/` | Une recette par fichier YAML : la source de vérité. |
+| `schema/recette.schema.json` | Schéma de validation des recettes. |
+| `scripts/build.py` | Valide les recettes et génère le site dans `dist/`. |
+| `site/` | Le dashboard (HTML, CSS, JavaScript sans dépendance). |
+
+Le format des recettes et les conventions de rédaction sont décrits dans
+[`CLAUDE.md`](./CLAUDE.md).
+
+## En local
+
+```sh
+pip install -r requirements.txt
+python scripts/build.py --check      # valider les recettes
+python scripts/build.py              # générer dist/
+python -m http.server -d dist        # consulter sur http://localhost:8000
+```
+
+Chaque push sur `main` valide les recettes puis publie le site sur GitHub Pages.

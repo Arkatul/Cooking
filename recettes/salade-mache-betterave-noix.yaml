@@ -1,0 +1,31 @@
+titre: Salade de mâche, betterave et noix
+categorie: salades
+portions: 4
+tags: [végétarien, sans-cuisson]
+
+ingredients:
+  - { id: mache, nom: mâche, quantite: 150, unite: g }
+  - { id: betterave, nom: betterave cuite, quantite: 500, unite: g }
+  - { id: noix, nom: noix, quantite: 50, unite: g }
+  - { id: echalote, nom: échalote, quantite: 1 }
+  - { id: vinaigre, nom: vinaigre de framboise, quantite: 1, unite: cs }
+  - { id: moutarde, nom: moutarde douce, quantite: 1, unite: cs }
+  - { id: huile, nom: huile d'olive, quantite: 3, unite: cs }
+  - { id: sel, nom: sel, note: au goût }
+  - { id: poivre, nom: poivre, note: au goût }
+
+etapes:
+  - titre: Laver la mâche
+    texte: Laver et essorer {mache} de mâche.
+  - titre: Couper les betteraves
+    texte: Couper {betterave} de betterave cuite en cubes.
+  - titre: Concasser les noix
+    texte: Concasser grossièrement {noix} de noix.
+  - titre: Émincer l'échalote
+    texte: Émincer l'échalote.
+  - titre: Préparer la vinaigrette
+    texte: Dans un bol, mélanger {vinaigre} de vinaigre de framboise, {moutarde} de moutarde, {huile} d'huile d'olive, le sel et le poivre.
+  - titre: Assembler
+    texte: Ajouter la mâche, les betteraves, les noix et l'échalote à la vinaigrette et mélanger.
+  - titre: Servir
+    texte: Servir immédiatement.

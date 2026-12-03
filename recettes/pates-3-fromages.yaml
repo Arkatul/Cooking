@@ -1,0 +1,28 @@
+titre: Pâtes aux 3 fromages
+categorie: plats-principaux
+portions: 2
+tags: [pâtes, végétarien, fromage]
+
+ingredients:
+  - { id: pates, nom: pâtes, quantite: 250, unite: g, note: "penne, rigatoni, farfalle…" }
+  - { id: ail, nom: gousses d'ail, quantite: 2 }
+  - { id: huile, nom: huile d'olive, quantite: 1, unite: cs }
+  - { id: chevre, nom: fromage de chèvre frais, quantite: 100, unite: g }
+  - { id: parmesan, nom: parmesan râpé, quantite: 100, unite: g }
+  - { id: gorgonzola, nom: gorgonzola, quantite: 100, unite: g }
+  - { id: creme, nom: crème fraîche, quantite: 200, unite: ml }
+  - { id: sel, nom: sel }
+  - { id: poivre, nom: poivre }
+  - { id: persil, nom: persil frais haché, note: facultatif }
+
+etapes:
+  - titre: Cuire les pâtes
+    texte: Faire cuire {pates} de pâtes dans une grande casserole d'eau bouillante salée selon les instructions sur l'emballage.
+  - titre: Préparer la sauce
+    texte: Pendant la cuisson des pâtes, hacher l'ail. Faire chauffer {huile} d'huile d'olive dans une poêle à feu doux et faire revenir l'ail pendant 1 minute. Ajouter {chevre} de fromage de chèvre frais et le laisser fondre en remuant.
+  - titre: Incorporer les fromages et la crème
+    texte: Ajouter {parmesan} de parmesan râpé et {gorgonzola} de gorgonzola, puis verser {creme} de crème fraîche. Bien mélanger jusqu'à ce que les fromages soient fondus et que la sauce soit homogène. Saler et poivrer selon le goût.
+  - titre: Mélanger
+    texte: Égoutter les pâtes cuites et les verser dans la poêle avec la sauce au fromage. Mélanger délicatement pour bien enrober les pâtes de sauce.
+  - titre: Servir
+    texte: Servir aussitôt, garni de persil frais haché si désiré.

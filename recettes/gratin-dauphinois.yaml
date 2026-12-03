@@ -1,0 +1,39 @@
+titre: Gratin dauphinois
+categorie: accompagnements
+portions: 6
+temps:
+  cuisson: 75
+tags: [four, végétarien, pommes-de-terre]
+materiel: [plat à gratin]
+
+ingredients:
+  - { id: pommes-de-terre, nom: pommes de terre, quantite: 1, unite: kg }
+  - { id: ail, nom: gousse d'ail, quantite: 1, note: coupée en deux }
+  - { id: lait, nom: lait, quantite: 500, unite: ml }
+  - { id: creme, nom: crème 35 %, quantite: 500, unite: ml }
+  - { id: fromage, nom: fromage râpé, quantite: 100, unite: g, note: Comté ou Gruyère }
+  - { id: beurre, nom: beurre, quantite: 20, unite: g }
+  - { id: sel, nom: sel, note: au goût }
+  - { id: poivre, nom: poivre, note: au goût }
+  - { id: muscade, nom: noix de muscade }
+
+etapes:
+  - titre: Préchauffer le four
+    texte: Préchauffer le four à 180 °C.
+  - titre: Préparer les pommes de terre
+    texte: Éplucher et laver {pommes-de-terre} de pommes de terre. Les couper en rondelles fines (environ 2 mm d'épaisseur).
+  - titre: Ailler le plat
+    texte: Frotter le fond d'un plat à gratin avec la gousse d'ail coupée en deux.
+  - titre: Disposer
+    texte: Disposer les rondelles de pommes de terre dans le plat à gratin en les superposant légèrement.
+  - titre: Chauffer le lait et la crème
+    texte: Dans une casserole, porter à ébullition {lait} de lait, {creme} de crème, le sel, le poivre et la noix de muscade râpée.
+  - titre: Ajouter le fromage
+    texte: Incorporer la moitié du fromage râpé.
+  - titre: Verser
+    texte: Verser le mélange lait-crème sur les pommes de terre dans le plat à gratin.
+  - titre: Garnir
+    texte: Parsemer de {beurre} de beurre en noisettes et du reste du fromage râpé.
+  - titre: Cuire
+    texte: Enfourner pour 1 h à 1 h 15, jusqu'à ce que les pommes de terre soient bien fondantes et le dessus bien doré.
+    minuteur: 3600

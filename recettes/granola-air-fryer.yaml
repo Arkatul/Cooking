@@ -1,0 +1,36 @@
+titre: Granola maison à l'air fryer
+categorie: petit-dejeuner
+portions: 1
+portion_unite: lot
+tags: [air-fryer, végétarien]
+materiel: [air fryer]
+
+ingredients:
+  - { id: flocons, nom: flocons d'avoine, quantite: 300, unite: g, note: gros ou moyens }
+  - { id: fruits-secs, nom: amandes et noix de cajou, quantite: 70, unite: g, note: hachées grossièrement }
+  - { id: graines, nom: graines de tournesol, quantite: 30, unite: g }
+  - { id: sel, nom: sel, quantite: 1, unite: pincée }
+  - { id: sirop, nom: sirop d'érable, quantite: 60, unite: ml }
+  - { id: huile, nom: huile de tournesol, quantite: 60, unite: ml }
+  - { id: vanille, nom: gousse de vanille fraîche, quantite: 1 }
+
+etapes:
+  - titre: Préparer les ingrédients secs
+    texte: Dans un grand saladier, mélanger {flocons} de flocons d'avoine, {fruits-secs} d'amandes et noix de cajou hachées, {graines} de graines de tournesol et le sel.
+  - titre: Préparer le mélange liquide à la vanille
+    texte: Fendre la gousse de vanille en deux dans le sens de la longueur et gratter les graines à l'intérieur. Dans un autre bol, mélanger {sirop} de sirop d'érable, {huile} d'huile de tournesol et les graines de vanille.
+  - titre: Combiner
+    texte: Verser le mélange liquide sur les ingrédients secs et bien mélanger avec une spatule jusqu'à ce que tous les ingrédients soient uniformément enrobés.
+  - titre: Préchauffer (facultatif)
+    texte: Préchauffer l'air fryer à 150 °C pendant quelques minutes.
+  - titre: Répartir en petites quantités
+    texte: Placer une portion du mélange en une seule couche dans le panier de l'air fryer (éventuellement sur du papier sulfurisé prédécoupé avec des trous). Ne pas surcharger le panier.
+  - titre: Cuire
+    texte: Régler l'air fryer à 150 °C et faire cuire pendant 8 à 12 minutes.
+    minuteur: 480
+  - titre: Surveiller et remuer
+    texte: Surveiller attentivement la cuisson et remuer le granola à mi-cuisson (après 4 à 6 minutes environ) pour un brunissement uniforme.
+  - titre: Répéter
+    texte: Retirer le granola cuit et l'étaler sur une plaque pour refroidir. Répéter l'opération avec le reste du mélange.
+  - titre: Refroidir et conserver
+    texte: Laisser le granola refroidir complètement pour qu'il devienne croustillant. Le conserver dans un récipient hermétique.

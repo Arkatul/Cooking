@@ -1,0 +1,19 @@
+titre: Sauce cocktail
+categorie: sauces
+portions: 1
+portion_unite: bol
+tags: [sans-cuisson, sauce-froide]
+
+ingredients:
+  - { id: mayonnaise, nom: mayonnaise, quantite: 250, unite: ml, note: maison ou non }
+  - { id: ketchup, nom: ketchup, quantite: 3, unite: cs }
+  - { id: concentre, nom: concentré de tomates, quantite: 1, unite: cc }
+  - { id: worcestershire, nom: sauce Worcestershire, quantite: 1, unite: cc }
+  - { id: tabasco, nom: gouttes de Tabasco, quantite: 3 }
+  - { id: alcool, nom: whisky ou cognac, quantite: 15, unite: ml }
+  - { id: sel, nom: sel, quantite: 1, unite: pincée }
+  - { id: poivre, nom: poivre, quantite: 1, unite: pincée }
+
+etapes:
+  - titre: Mélanger
+    texte: Tout mélanger.

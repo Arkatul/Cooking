@@ -1,0 +1,27 @@
+titre: Pâtes au jambon cru italien, petits pois et gorgonzola
+categorie: plats-principaux
+portions: 2
+tags: [pâtes, fromage]
+
+ingredients:
+  - { id: pates, nom: pâtes, quantite: 250, unite: g }
+  - { id: gorgonzola, nom: gorgonzola, quantite: 100, unite: g, note: coupé en morceaux }
+  - { id: creme, nom: crème légère, quantite: 100, unite: ml }
+  - { id: petits-pois, nom: petits pois, quantite: 100, unite: g }
+  - { id: jambon, nom: jambon cru italien, quantite: 100, unite: g, note: coupé en lamelles }
+  - { id: sel, nom: sel }
+  - { id: poivre, nom: poivre }
+
+etapes:
+  - titre: Cuire les pâtes
+    texte: Faire cuire {pates} de pâtes selon les instructions sur l'emballage. Les égoutter et réserver.
+  - titre: Préparer la sauce
+    texte: Dans une poêle, faire revenir {gorgonzola} de gorgonzola et {creme} de crème légère jusqu'à ce que le fromage soit fondu et que la sauce soit crémeuse.
+  - titre: Ajouter les petits pois
+    texte: Ajouter {petits-pois} de petits pois dans la poêle et laisser mijoter quelques minutes s'ils sont surgelés.
+  - titre: Enrober les pâtes
+    texte: Ajouter les pâtes cuites dans la poêle et les mélanger avec la sauce jusqu'à ce qu'elles soient bien enrobées.
+  - titre: Ajouter le jambon
+    texte: Ajouter {jambon} de jambon cru italien et bien mélanger.
+  - titre: Assaisonner et servir
+    texte: Assaisonner avec du sel et du poivre selon le goût. Servir chaud.

@@ -1,0 +1,32 @@
+titre: Pâte à pizza de base
+categorie: bases
+portions: 2
+portion_unite: pizzas de 35 cm
+temps:
+  repos: 15
+tags: [pizza, végétarien]
+
+ingredients:
+  - { id: farine, nom: farine, quantite: 440, unite: g }
+  - { id: levure, nom: levure chimique, quantite: 1, unite: cs }
+  - { id: sel, nom: sel, quantite: 1, unite: cc }
+  - { id: sucre, nom: sucre, quantite: 1, unite: pincée }
+  - { id: eau, nom: eau tiède, quantite: 300, unite: ml }
+  - { id: huile, nom: huile d'olive, quantite: 50, unite: ml }
+
+etapes:
+  - titre: Mélanger les ingrédients secs
+    texte: Mettre {farine} de farine, {levure} de levure chimique, {sel} de sel et {sucre} de sucre dans un grand bol. Mélanger.
+  - titre: Ajouter les liquides
+    texte: Creuser un puits au milieu, y verser {eau} d'eau tiède et {huile} d'huile d'olive, bien mélanger à la main.
+  - titre: Pétrir
+    texte: Façonner la pâte en boule et la mettre sur une surface de travail farinée. Pétrir 2 à 3 minutes, juste assez pour qu'elle soit lisse et homogène.
+  - titre: Laisser reposer
+    texte: "Couvrir d'un linge et laisser reposer 10 à 15 minutes : la pâte se détend et s'étale plus facilement."
+    minuteur: 600
+  - titre: Abaisser
+    texte: Diviser la pâte en portions égales. Abaisser chacune sur une surface farinée, jusqu'à l'épaisseur désirée. Faire tourner la pâte tout en l'abaissant pour qu'elle soit ronde et d'une épaisseur régulière.
+  - titre: Garnir et cuire
+    texte: Pincer le bord de l'abaisse. Garnir et faire cuire sans attendre.
+
+notes: "Pâte express à la levure chimique : pas de temps de levée."

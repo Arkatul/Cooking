@@ -1,0 +1,43 @@
+titre: Chili con carne
+categorie: plats-principaux
+portions: 6
+temps:
+  cuisson: 80
+tags: [mijoté, bœuf]
+
+ingredients:
+  - { id: huile, nom: huile d'olive, quantite: 2, unite: cs }
+  - { id: oignon, nom: oignons, quantite: 2 }
+  - { id: ail, nom: gousses d'ail, quantite: 2 }
+  - { id: poivron, nom: poivron, quantite: 1 }
+  - { id: hache, nom: viande hachée, quantite: 800, unite: g }
+  - { id: tomates, nom: tomates en dés, quantite: 400, unite: g }
+  - { id: concentre, nom: concentré de tomate, quantite: 2, unite: cs }
+  - { id: bouillon, nom: bouillon de bœuf, quantite: 100, unite: ml }
+  - { id: piment, nom: piment, quantite: 1 }
+  - { id: epices, nom: épices chili, quantite: 1, unite: cc, note: ou 1 sachet }
+  - { id: cumin, nom: cumin, quantite: 1, unite: cc }
+  - { id: paprika, nom: paprika, quantite: 1, unite: cc }
+  - { id: sel, nom: sel, note: selon le goût }
+  - { id: poivre, nom: poivre, note: selon le goût }
+  - { id: haricots, nom: haricots rouges, quantite: 600, unite: g }
+  - { id: cheddar, nom: sachet de cheddar râpé, quantite: 1 }
+  - { id: coriandre, nom: coriandre fraîche, note: facultatif }
+
+etapes:
+  - titre: Chauffer l'huile
+    texte: Dans une grande poêle, faire chauffer {huile} d'huile d'olive à feu moyen.
+  - titre: Faire revenir les légumes
+    texte: Ajouter l'oignon et l'ail finement émincés ainsi que le poivron coupé en dés et faire revenir pendant quelques minutes.
+  - titre: Dorer la viande
+    texte: Ajouter {hache} de viande hachée et la faire cuire jusqu'à ce qu'elle soit bien dorée.
+  - titre: Assaisonner
+    texte: Ajouter {tomates} de tomates en dés, {concentre} de concentré de tomate, {bouillon} de bouillon de bœuf, le piment, les épices, le sel et le poivre. Mélanger le tout.
+  - titre: Mijoter
+    texte: Laisser mijoter à feu très doux pendant minimum une heure, en remuant de temps en temps.
+    minuteur: 3600
+  - titre: Ajouter les haricots
+    texte: 20 minutes avant de servir, ajouter {haricots} de haricots rouges.
+    minuteur: 1200
+  - titre: Servir
+    texte: Servir chaud avec le fromage à côté et garnir de coriandre fraîche si désiré.

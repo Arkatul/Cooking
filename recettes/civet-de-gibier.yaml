@@ -1,0 +1,43 @@
+titre: Civet de gibier
+categorie: plats-principaux
+portions: 10
+temps:
+  cuisson: 150
+tags: [mijoté, gibier]
+materiel: [cocotte]
+
+ingredients:
+  - { id: gibier, nom: gibier, quantite: 3, unite: kg, note: "sanglier, chevreuil ou biche, découpé en morceaux" }
+  - { id: lardons-fumes, nom: lardons fumés, quantite: 200, unite: g }
+  - { id: lardons-nature, nom: lardons nature, quantite: 200, unite: g }
+  - { id: huile, nom: huile, quantite: 3, unite: cs, note: tournesol ou colza }
+  - { id: sel, nom: sel }
+  - { id: poivre, nom: poivre noir du moulin }
+  - { id: bouillon, nom: bouillon de bœuf, quantite: 500, unite: ml }
+  - { id: vin, nom: vin rouge corsé, quantite: 750, unite: ml, note: type Bordeaux ou Côtes-du-Rhône }
+  - { id: thym, nom: branches de thym, quantite: 3 }
+  - { id: laurier, nom: feuilles de laurier, quantite: 3 }
+  - { id: genievre, nom: baies de genévrier, quantite: 10, note: à compter pour les retirer avant de servir }
+  - { id: sarriette, nom: sarriette séchée, quantite: 1, unite: cc, note: facultatif }
+  - { id: gelee, nom: gelée de fruits rouges, quantite: 3, unite: cs, note: "groseille, airelle ou cassis" }
+  - { id: roux, nom: roux Maïzena pour sauce brune, quantite: 2, quantite_max: 3, unite: cs, note: pour épaissir la sauce }
+
+etapes:
+  - titre: Saisir la viande
+    texte: Faire chauffer {huile} d'huile dans une grande poêle. Faire revenir les morceaux de gibier avec les lardons fumés et nature, jusqu'à ce qu'ils soient légèrement dorés. Saler et poivrer.
+  - titre: Transférer dans une cocotte
+    texte: Déposer la viande et les lardons dorés dans une grande cocotte au fur et à mesure.
+  - titre: Déglacer la poêle
+    texte: Verser {bouillon} de bouillon de bœuf dans la poêle chaude pour décoller les sucs. Bien gratter le fond puis verser le jus dans la cocotte.
+  - titre: Assaisonner et mijoter
+    texte: Ajouter le thym, le laurier, les baies de genévrier et la sarriette. Couvrir et laisser mijoter à feu doux pendant 1 h 30.
+    minuteur: 5400
+  - titre: Ajouter le vin rouge
+    texte: Verser {vin} de vin rouge dans la cocotte. Mijoter encore 1 h.
+    minuteur: 3600
+  - titre: Parfumer la sauce
+    texte: Incorporer {gelee} de gelée de fruits rouges. Rectifier l'assaisonnement si nécessaire.
+  - titre: Épaissir la sauce
+    texte: Juste avant de servir, ajouter progressivement {roux} de roux Maïzena pour sauce brune, en fouettant pour éviter les grumeaux. Laisser épaissir quelques minutes à feu doux.
+
+notes: "À servir avec : pommes vapeur, purée de céleri, spaetzle ou croquettes maison."
