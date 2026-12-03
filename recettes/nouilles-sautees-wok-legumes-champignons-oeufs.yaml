@@ -1,0 +1,42 @@
+titre: Nouilles sautées au wok, légumes, champignons et œufs
+categorie: plats-principaux
+portions: 2
+tags: [wok, nouilles, œufs, placard]
+materiel: [wok]
+
+ingredients:
+  - { id: nouilles, nom: nouilles instantanées (mie) sèches, quantite: 125, unite: g, note: sans le sachet d'assaisonnement }
+  - { id: legumes, nom: légumes pour wok en boîte, quantite: 310, unite: g, note: poids égoutté }
+  - { id: champignons, nom: champignons de Paris émincés en boîte, quantite: 230, unite: g, note: poids égoutté }
+  - { id: oeufs, nom: œufs, quantite: 2 }
+  - { id: sel, nom: sel, quantite: 0.25, unite: cc }
+  - { id: huile, nom: huile neutre, quantite: 3, unite: cs }
+  - { id: ail, nom: gousses d'ail, quantite: 2, note: hachées }
+  - { id: soja, nom: sauce soja, quantite: 3, unite: cs, groupe: Sauce }
+  - { id: huitre, nom: sauce huître, quantite: 1, unite: cs, note: ou sauce soja sucrée, groupe: Sauce }
+  - { id: sesame, nom: huile de sésame, quantite: 1, unite: cc, groupe: Sauce }
+  - { id: sucre, nom: sucre, quantite: 0.5, unite: cc, groupe: Sauce }
+
+etapes:
+  - titre: Égoutter et rincer
+    texte: Égoutter {legumes} de légumes pour wok et {champignons} de champignons dans une passoire, rincer à l'eau froide, puis bien presser ou essorer dans un torchon. Des légumes mouillés bouillent au lieu de sauter.
+  - titre: Préparer sauce et œufs
+    texte: Mélanger {soja} de sauce soja, {huitre} de sauce huître, {sesame} d'huile de sésame et {sucre} de sucre dans un bol. Hacher l'ail. Battre les œufs avec {sel} de sel dans un autre bol.
+  - titre: Cuire les nouilles
+    texte: Plonger {nouilles} de nouilles dans de l'eau bouillante, sans le sachet d'assaisonnement, 2 minutes seulement, pour qu'elles restent fermes. Égoutter, passer sous l'eau froide, mélanger avec un filet d'huile.
+    minuteur: 120
+  - titre: Préchauffer le wok
+    texte: Chauffer le wok à vide 2 minutes à feu fort (pas de booster prolongé sur un antiadhésif).
+  - titre: Saisir les œufs
+    texte: Verser un tiers de l'huile neutre, puis les œufs battus. Laisser prendre 20 secondes, brouiller en gros morceaux et débarrasser dans une assiette, encore baveux. Essuyer le wok d'un coup de papier.
+  - titre: Colorer les champignons
+    texte: Remettre le reste de l'huile, ajouter les champignons en une couche au fond du wok. Laisser colorer 3 minutes sans toucher, puis remuer 1 minute.
+    minuteur: 240
+  - titre: Sauter les légumes
+    texte: Ajouter l'ail haché et les légumes, faire sauter 2 minutes à feu vif en gardant tout au centre du wok, là où ça chauffe.
+    minuteur: 120
+  - titre: Assembler
+    texte: Ajouter les nouilles, la sauce et les œufs réservés. Mélanger énergiquement 1 à 2 minutes pour tout enrober et réchauffer. Goûter, rectifier en sauce soja. Servir aussitôt, avec de la sriracha ou de la ciboule s'il y en a.
+    minuteur: 90
+
+notes: "Wok du placard en 15 minutes : les œufs sont saisis d'abord et remis à la fin pour rester moelleux. Les quantités de base correspondent à 2 nids de nouilles et à une boîte de chaque conserve. Le sachet d'assaisonnement des nouilles peut remplacer le sucre et une partie de la sauce soja s'il n'y a pas de sauce huître. Pour le double, faire sauter en deux tournées : un wok surchargé ne saisit plus. Reste correct réchauffé le lendemain."
