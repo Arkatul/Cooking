@@ -4,6 +4,11 @@ portions: 6
 temps:
   cuisson: 80
 tags: [mijoté, bœuf]
+image:
+  fichier: chili-con-carne.jpg
+  alt: Bol de chili aux haricots rouges, garni de tranches d'avocat, de crème et de ciboulette
+  credit: Svitlana / Unsplash
+  source: https://unsplash.com/photos/a-bowl-of-food-VAbBclifmvY
 
 ingredients:
   - { id: huile, nom: huile d'olive, quantite: 2, unite: cs }

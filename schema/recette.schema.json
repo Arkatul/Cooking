@@ -97,6 +97,18 @@
         }
       }
     },
+    "image": {
+      "description": "Photo du plat, stockée dans images/ à la racine du repo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fichier", "alt"],
+      "properties": {
+        "fichier": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(jpg|webp|png)$" },
+        "alt": { "description": "Description de l'image pour qui ne la voit pas.", "type": "string", "minLength": 1 },
+        "credit": { "description": "Auteur et provenance, ex. « Prénom Nom / Unsplash ».", "type": "string", "minLength": 1 },
+        "source": { "description": "Adresse de la page d'origine de la photo.", "type": "string", "pattern": "^https://" }
+      }
+    },
     "notes": { "type": "string", "minLength": 1 },
     "source": { "type": "string", "minLength": 1 }
   }

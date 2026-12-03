@@ -11,18 +11,21 @@
     // Anciennes adresses (#/slug) : redirection vers la page de la recette.
     (function () {
       var slugs = $slugs;
-      var slug = location.hash.slice(2);
-      if (location.hash.slice(0, 2) === '#/' && slugs.indexOf(slug) !== -1) {
-        location.replace('recettes/' + slug + '/');
+      function rediriger() {
+        var slug = location.hash.slice(2);
+        if (location.hash.slice(0, 2) === '#/' && slugs.indexOf(slug) !== -1) {
+          location.replace('recettes/' + slug + '/');
+        }
       }
+      rediriger();
+      window.addEventListener('hashchange', rediriger);
     })();
   </script>
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
-  <header>
-    <h1>Recettes</h1>
-    <p>$compte</p>
+  <header class="bandeau">
+    <h1 class="marque">Recettes</h1>
     <nav aria-label="Catégories">
       <ul>
 $navigation
@@ -30,6 +33,7 @@ $navigation
     </nav>
   </header>
   <main id="contenu" data-liste>
+    <p class="compte">$compte</p>
 $sections
   </main>
   <script src="app.js" defer></script>
