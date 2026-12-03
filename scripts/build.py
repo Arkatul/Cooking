@@ -30,6 +30,7 @@ RACINE = Path(__file__).resolve().parent.parent
 RECETTES = RACINE / "recettes"
 SCHEMA = RACINE / "schema" / "recette.schema.json"
 SITE = RACINE / "site"
+IMAGES = RACINE / "images"
 DIST = RACINE / "dist"
 GABARITS = ("index.html", "recette.html")
 
@@ -106,6 +107,9 @@ def charger() -> tuple[list[dict], list[str]]:
         ]
         if not soucis:
             soucis = controler(recette)
+            image = recette.get("image")
+            if image and not (IMAGES / image["fichier"]).is_file():
+                soucis.append(f"image introuvable : images/{image['fichier']}")
         if soucis:
             erreurs.extend(f"{nom} : {s}" for s in soucis)
             continue
@@ -199,7 +203,7 @@ def html_infos(recette: dict) -> str:
         lignes.append(("Matériel", f"<dd>{escape(', '.join(recette['materiel']))}</dd>"))
     if "tags" in recette:
         lignes.append(("Mots-clés", f"<dd>{escape(', '.join(recette['tags']))}</dd>"))
-    return "\n".join(f"        <dt>{libelle}</dt>\n        {dd}" for libelle, dd in lignes)
+    return "\n".join(f"        <div><dt>{libelle}</dt>{dd}</div>" for libelle, dd in lignes)
 
 
 def html_ingredients(recette: dict) -> str:
@@ -214,13 +218,14 @@ def html_ingredients(recette: dict) -> str:
     blocs = []
     for groupe, ingredients in groupes:
         if groupe:
-            blocs.append(f"        <h3>{escape(groupe)}</h3>")
-        blocs.append('        <ul class="ingredients">')
+            blocs.append(f'          <h3 class="groupe">{escape(groupe)}</h3>')
+        blocs.append('          <ul class="ingredients">')
         for ing in ingredients:
             note = f' <span class="note">({escape(ing["note"])})</span>' if "note" in ing else ""
-            debut = f"{balise_quantite(ing)} " if "quantite" in ing else ""
-            blocs.append(f"          <li>{debut}{escape(ing['nom'])}{note}</li>")
-        blocs.append("        </ul>")
+            # Sans quantité, une cellule vide garde les noms alignés.
+            qte = balise_quantite(ing) if "quantite" in ing else '<span class="qte"></span>'
+            blocs.append(f"            <li>{qte} <span>{escape(ing['nom'])}{note}</span></li>")
+        blocs.append("          </ul>")
     return "\n".join(blocs)
 
 
@@ -268,21 +273,56 @@ def json_ld(recette: dict, ingredients: dict, categories: dict) -> str:
         donnees["cookTime"] = duree_iso(temps["cuisson"])
     if "tags" in recette:
         donnees["keywords"] = ", ".join(recette["tags"])
+    if "image" in recette:
+        donnees["image"] = f"../../images/{recette['image']['fichier']}"
     # « </ » ne doit pas apparaître dans un <script>.
     return json.dumps(donnees, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
-def page_recette(recette: dict, gabarit: Template, categories: dict) -> str:
+def html_photo(recette: dict) -> str:
+    image = recette.get("image")
+    if not image:
+        return ""
+    legende = ""
+    if "credit" in image:
+        credit = escape(image["credit"])
+        if "source" in image:
+            credit = f'<a href="{escape(image["source"])}">{credit}</a>'
+        legende = f"<figcaption>Photo : {credit}</figcaption>"
+    return (
+        '        <figure class="photo">'
+        f'<img src="../../images/{escape(image["fichier"])}" alt="{escape(image["alt"])}">'
+        f"{legende}</figure>"
+    )
+
+
+def html_navigation(recettes: list[dict], prefixe: str) -> str:
+    """Liens vers les catégories de l'accueil ; `prefixe` y ramène depuis une recette."""
+    utilisees = {r["categorie"] for r in recettes}
+    return "\n".join(
+        f'        <li><a href="{prefixe}#{identifiant}">{escape(nom)}</a></li>'
+        for identifiant, nom in CATEGORIES
+        if identifiant in utilisees
+    )
+
+
+def page_recette(recette: dict, gabarit: Template, categories: dict, navigation: str) -> str:
     ingredients = {i["id"]: i for i in recette["ingredients"]}
     notes = ""
     if "notes" in recette:
         notes = (
-            '      <section aria-labelledby="titre-notes">\n'
-            '        <h2 id="titre-notes">Notes</h2>\n'
-            f'        <p class="notes">{escape(recette["notes"])}</p>\n'
-            "      </section>"
+            '          <section class="notes" aria-labelledby="titre-notes">\n'
+            '            <h2 id="titre-notes">Notes</h2>\n'
+            f'            <p>{escape(recette["notes"])}</p>\n'
+            "          </section>"
         )
+    photo = html_photo(recette)
     return gabarit.substitute(
+        navigation=navigation,
+        classe_entete="entete avec-photo" if photo else "entete",
+        categorie_id=recette["categorie"],
+        categorie_nom=escape(categories[recette["categorie"]]),
+        photo=photo,
         titre=escape(recette["titre"]),
         description=escape(f"{recette['titre']} : recette pour {portions(recette)}."),
         json_ld=json_ld(recette, ingredients, categories),
@@ -295,12 +335,11 @@ def page_recette(recette: dict, gabarit: Template, categories: dict) -> str:
 
 
 def page_accueil(recettes: list[dict], gabarit: Template) -> str:
-    navigation, sections = [], []
+    sections = []
     for identifiant, nom in CATEGORIES:
         dans_categorie = [r for r in recettes if r["categorie"] == identifiant]
         if not dans_categorie:
             continue
-        navigation.append(f'        <li><a href="#{identifiant}">{escape(nom)}</a></li>')
         sections.append(f'    <section aria-labelledby="{identifiant}">')
         sections.append(f'      <h2 id="{identifiant}">{escape(nom)}</h2>')
         sections.append('      <ul class="liste">')
@@ -324,7 +363,7 @@ def page_accueil(recettes: list[dict], gabarit: Template) -> str:
         description=f"{total} recettes de cuisine, avec portions ajustables et minuteurs.",
         slugs=json.dumps([r["slug"] for r in recettes]),
         compte=f"{total} recette{'s' if total > 1 else ''}",
-        navigation="\n".join(navigation),
+        navigation=html_navigation(recettes, ""),
         sections="\n".join(sections),
     )
 
@@ -339,11 +378,15 @@ def generer(recettes: list[dict]) -> None:
     accueil = Template((SITE / "index.html").read_text(encoding="utf-8"))
     (DIST / "index.html").write_text(page_accueil(recettes, accueil), encoding="utf-8")
 
+    if IMAGES.is_dir():
+        shutil.copytree(IMAGES, DIST / "images")
+
     gabarit = Template((SITE / "recette.html").read_text(encoding="utf-8"))
+    navigation = html_navigation(recettes, "../../")
     for recette in recettes:
         dossier = DIST / "recettes" / recette["slug"]
         dossier.mkdir(parents=True)
-        (dossier / "index.html").write_text(page_recette(recette, gabarit, categories), encoding="utf-8")
+        (dossier / "index.html").write_text(page_recette(recette, gabarit, categories, navigation), encoding="utf-8")
 
     # Données brutes, conservées pour qui veut les réutiliser.
     utilisees = {r["categorie"] for r in recettes}

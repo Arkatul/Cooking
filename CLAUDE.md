@@ -21,6 +21,8 @@ exige (`materiel`), rien de plus.
 | `scripts/build.py` | Valide les recettes et génère `dist/` : l'accueil, une page HTML par recette (`recettes/<slug>/`) et `recettes.json`. |
 | `site/index.html`, `site/recette.html` | Gabarits des pages (`$variables` remplies par le build). |
 | `site/style.css` | Feuille de style unique, partagée par toutes les pages. |
+| `site/fonts/` | Polices du site et leurs licences. |
+| `images/` | Photos des recettes, copiées telles quelles dans le site. |
 | `site/app.js` | Confort uniquement : portions, minuteurs, recherche. Sans dépendance. |
 | `.github/workflows/site.yml` | Valide sur chaque PR, publie sur Pages à chaque push sur `main`. |
 
@@ -67,6 +69,20 @@ Le schéma fait foi. Points à connaître :
 - **`groupe`** : pour une recette en plusieurs préparations, nom du
   sous-ensemble de l'ingrédient (`groupe: Vinaigrette`). Lister d'abord les
   ingrédients sans groupe, puis chaque groupe d'un seul tenant.
+- **`image`** : photo du plat, facultative. Le fichier va dans `images/` à la
+  racine (JPEG, 1600 px de large au plus, format paysage proche de 3:2) et la
+  recette le référence :
+
+  ```yaml
+  image:
+    fichier: chili-con-carne.jpg     # même slug que la recette
+    alt: Description de ce qu'on voit, pour qui ne voit pas l'image
+    credit: Prénom Nom / Unsplash    # à omettre pour une photo personnelle
+    source: https://…                # page d'origine de la photo
+  ```
+
+  N'utiliser que des photos personnelles ou sous licence libre, et toujours
+  créditer l'auteur d'une photo qui n'est pas personnelle.
 
 ## Conventions de rédaction
 
@@ -82,24 +98,28 @@ Le schéma fait foi. Points à connaître :
   « diviser en portions égales » plutôt que « diviser en deux ».
 - Un `minuteur` par attente réelle (cuisson, repos, mijotage) ; pour une
   fourchette (« 8 à 12 minutes »), prendre la borne basse.
-- Pas d'image liée depuis un site tiers.
+- Pas d'image liée depuis un site tiers : les photos sont stockées dans `images/`.
 - Toute recette ajoutée ou modifiée garde ses étapes complètes : pas de renvoi
   du type « comme la version précédente ».
 
 ## Règles du site
 
-Le design suit les principes du Brutalist Web Design et vise WCAG 2.2 AA.
-Toute modification de `site/` ou des gabarits doit les conserver :
+Direction éditoriale, façon livre de cuisine : titres en Newsreader, texte en
+Source Sans 3, fond papier, filets fins, un vert profond en accent. Toute
+modification de `site/` ou des gabarits doit conserver ce qui suit (WCAG 2.2 AA) :
 
 - Les pages générées sont complètes et lisibles **sans CSS ni JavaScript**. Le
   JavaScript n'ajoute que du confort ; aucune information ne dépend de lui.
-- Trois couleurs en variables CSS (`--texte`, `--fond`, `--accent`), en clair et
-  en sombre, contraste d'au moins 4,5:1. Polices système. Pas de décoration
-  sans fonction ; les liens sont soulignés.
-- Mobile d'abord, colonne de lecture de 65ch, taille de base 20 px, interligne 1,5.
+- Couleurs en variables CSS dans `style.css`, en clair et en sombre
+  (`prefers-color-scheme`), contraste d'au moins 4,5:1 pour tout texte.
+- Polices hébergées dans `site/fonts/` (licence OFL), jamais chargées depuis un
+  service tiers.
+- Mobile d'abord, taille de base 20 px, interligne 1,5. Sur grand écran, les
+  ingrédients à gauche et les étapes à droite.
 - HTML sémantique : un seul `h1` par page, titres sans saut de niveau.
 - Chaque recette porte ses données `schema.org/Recipe` en JSON-LD ; seuls les
   temps connus y figurent.
+- Impression : noir sur blanc, sans bandeau, photo ni boutons.
 - Les anciennes adresses `#/slug` sont redirigées par l'accueil : ne pas retirer
   ce script, ni changer l'adresse `recettes/<slug>/`.
 - Avant de livrer : pages valides au Nu Html Checker (le moteur du validateur

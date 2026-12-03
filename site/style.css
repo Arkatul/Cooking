@@ -1,16 +1,40 @@
-/* Feuille de style unique du site. Trois couleurs, polices système, aucune décoration. */
+/* Feuille de style unique du site. Direction éditoriale, façon livre de cuisine. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --texte: #111111;
-  --fond: #ffffff;
-  --accent: #0033cc;
+  --fond: #f7f3ea;
+  --panneau: #ece5d6;
+  --encre: #1f1b16;
+  --encre-douce: #4a4339;
+  --filet: #d9d0bd;
+  --accent: #2f5d3a;
+  --titre: "Newsreader", Georgia, "Times New Roman", serif;
+  --texte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --texte: #f0f0f0;
-    --fond: #111111;
-    --accent: #8cb4ff;
+    --fond: #1a1714;
+    --panneau: #26221d;
+    --encre: #efe8dc;
+    --encre-douce: #b9ae9f;
+    --filet: #3d362e;
+    --accent: #9cc7a4;
   }
 }
 
@@ -30,57 +54,31 @@ html {
 }
 
 body {
-  max-width: 65ch;
-  margin: 0 auto;
-  padding: 1rem;
+  margin: 0;
   background: var(--fond);
-  color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--encre);
+  font-family: var(--texte);
   line-height: 1.5;
 }
 
-/* ---------- Texte ---------- */
-
-h1 {
-  margin: 1rem 0;
-  font-size: 2rem;
-  line-height: 1.2;
+.bandeau,
+main {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
 }
 
-h2 {
-  margin: 2.5rem 0 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 0.15rem solid var(--texte);
-  font-size: 1.4rem;
-  line-height: 1.25;
-}
-
-h3 {
-  margin: 1.5rem 0 0.25rem;
-  font-size: 1.1rem;
-  line-height: 1.3;
-}
-
-p,
-ul,
-ol,
-dl {
-  margin: 0 0 1rem;
+main {
+  padding-bottom: 4rem;
 }
 
 a {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
   text-underline-offset: 0.15em;
 }
 
-a:hover {
-  text-decoration-thickness: 0.2em;
-}
-
 :focus-visible {
-  outline: 0.2rem solid var(--accent);
+  outline: 0.15rem solid var(--accent);
   outline-offset: 0.15rem;
 }
 
@@ -92,141 +90,393 @@ a:hover {
 
 .evitement:focus {
   position: static;
+  display: block;
+  padding: 0.5rem 1.25rem;
 }
 
-/* ---------- Navigation et accueil ---------- */
+/* Petites capitales espacées : surtitres, libellés, titres de groupes. */
+.surtitre,
+.infos dt,
+.groupe,
+.notes h2,
+form label {
+  margin: 0;
+  font-family: var(--texte);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Bandeau ---------- */
+
+.bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.6rem;
+  padding-block: 1.4rem 1rem;
+}
+
+.bandeau::after {
+  content: "";
+  flex: 0 0 100%;
+  border-bottom: 1px solid var(--encre);
+}
+
+.marque {
+  margin: 0;
+  color: var(--encre);
+  font-family: var(--titre);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+h1.marque {
+  font-size: 2.6rem;
+}
+
+a.marque:hover {
+  color: var(--accent);
+}
 
 nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0.2rem 1.4rem;
+  margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.liste {
-  padding: 0;
-  list-style: none;
-}
-
-.liste li {
-  padding: 0.4rem 0;
-}
-
-.liste .meta {
-  display: block;
   font-size: 0.9rem;
 }
 
-label {
+/* ---------- Accueil ---------- */
+
+.compte {
+  margin: 1.6rem 0 0;
+  color: var(--encre-douce);
+}
+
+form {
+  margin-top: 1.6rem;
+}
+
+form label {
   display: block;
-  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--encre-douce);
 }
 
 input[type="search"] {
   width: 100%;
   min-height: 2.4rem;
-  padding: 0.4rem 0.6rem;
-  border: 0.12rem solid var(--texte);
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--encre);
   border-radius: 0;
-  background: var(--fond);
-  color: var(--texte);
+  background: transparent;
+  color: var(--encre);
   font: inherit;
 }
 
-/* ---------- Recette ---------- */
+form p {
+  margin: 0.5rem 0 0;
+  color: var(--encre-douce);
+}
 
-.infos {
+main > section h2 {
+  margin: 2.6rem 0 0.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--encre);
+}
+
+.liste {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.25rem 1rem;
+  gap: 0 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.infos dt {
-  font-weight: 700;
+@media (min-width: 40rem) {
+  .liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.infos dd {
+.liste li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.liste a {
+  color: var(--encre);
+  font-family: var(--titre);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.liste a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.liste .meta {
+  display: block;
+  color: var(--encre-douce);
+  font-size: 0.85rem;
+}
+
+/* ---------- Recette : en-tête ---------- */
+
+h1,
+h2 {
+  font-family: var(--titre);
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.entete {
+  display: grid;
+  gap: 1.6rem 2rem;
+  align-items: end;
+  padding-block: 2.4rem 2rem;
+}
+
+@media (min-width: 48rem) {
+  .entete.avec-photo {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+.surtitre a {
+  text-decoration: none;
+}
+
+.surtitre a:hover {
+  text-decoration: underline;
+}
+
+.entete h1 {
+  margin: 0.6rem 0 0;
+  font-size: clamp(2.1rem, 7vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.photo {
   margin: 0;
 }
 
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  margin-top: 0.3rem;
+  color: var(--encre-douce);
+  font-size: 0.7rem;
+}
+
+.photo figcaption a {
+  color: inherit;
+}
+
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.8rem;
+  margin: 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--encre);
+}
+
+.infos dt {
+  color: var(--encre-douce);
+}
+
+.infos dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.2rem;
+  margin: 0.2rem 0 0;
+  font-size: 1.2rem;
+}
+
+/* ---------- Recette : ingrédients et étapes ---------- */
+
+.colonnes {
+  display: grid;
+  gap: 2.4rem 3.6rem;
+  padding-top: 2.4rem;
+}
+
+@media (min-width: 48rem) {
+  .colonnes {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.groupe {
+  margin: 1.6rem 0 0.3rem;
+  color: var(--accent);
+}
+
+h2 + .groupe {
+  margin-top: 0;
+}
+
 .ingredients {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .ingredients li {
-  padding: 0.3rem 0;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.ingredients li,
+.ingredients label,
+.ingredients .ligne {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
 }
 
 .ingredients label {
-  display: flex;
-  gap: 0.6rem;
-  align-items: baseline;
-  font-weight: 400;
+  flex: 1;
   cursor: pointer;
 }
 
 .ingredients input {
   flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1rem;
+  height: 1rem;
   margin: 0;
   accent-color: var(--accent);
 }
 
+.ingredients .qte {
+  flex: none;
+  width: 4.6rem;
+}
+
+.ingredients .note {
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+}
+
 .ingredients .fait {
+  color: var(--encre-douce);
   text-decoration: line-through;
 }
 
 .qte {
   font-weight: 700;
+}
+
+.etapes .qte {
   white-space: nowrap;
 }
 
 .etapes {
-  padding-left: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
 }
 
 .etapes li {
-  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  column-gap: 1.2rem;
+  margin-bottom: 1.8rem;
+  counter-increment: etape;
 }
 
-.etapes li::marker {
-  font-weight: 700;
+.etapes li::before {
+  content: counter(etape);
+  grid-row: 1 / span 4;
+  color: var(--accent);
+  font-family: var(--titre);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.etapes li > * {
+  grid-column: 2;
 }
 
 .etapes h3 {
-  margin-top: 0;
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 
 .etapes p {
-  margin-bottom: 0.5rem;
+  margin: 0;
+}
+
+.etapes p.minuteur {
+  margin-top: 0.4rem;
+  color: var(--encre-douce);
+  font-size: 0.9rem;
 }
 
 .notes {
-  padding-left: 1rem;
-  border-left: 0.3rem solid var(--accent);
+  margin-top: 2.4rem;
+  padding: 1rem 1.2rem;
+  background: var(--panneau);
+}
+
+.notes h2 {
+  margin-bottom: 0.3rem;
+  color: var(--accent);
+}
+
+.notes p {
+  margin: 0;
 }
 
 /* ---------- Commandes ajoutées par JavaScript ---------- */
 
 button {
-  min-width: 2.4rem;
-  min-height: 2.4rem;
-  padding: 0.3rem 0.8rem;
-  border: 0.12rem solid var(--texte);
-  border-radius: 0;
-  background: var(--fond);
-  color: var(--texte);
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--accent);
   font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 button:hover:not(:disabled),
 button[aria-pressed="true"],
 button.actif {
-  background: var(--texte);
+  background: var(--accent);
   color: var(--fond);
 }
 
@@ -235,9 +485,31 @@ button:disabled {
   cursor: default;
 }
 
+/* Boutons ronds − et + des portions. */
+.infos button {
+  width: 2.2rem;
+  padding: 0;
+  border-color: var(--encre);
+  color: var(--encre);
+  font-size: 1.1rem;
+}
+
+.infos button:hover:not(:disabled) {
+  background: var(--encre);
+}
+
+button.minuteur {
+  justify-self: start;
+  margin-top: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.veille {
+  margin: 0 0 1.4rem;
+}
+
 output {
-  display: inline-block;
-  min-width: 1.5em;
+  min-width: 1.2em;
   font-weight: 700;
   text-align: center;
 }
@@ -246,8 +518,11 @@ output {
 
 @media print {
   :root {
-    --texte: #000000;
     --fond: #ffffff;
+    --panneau: #ffffff;
+    --encre: #000000;
+    --encre-douce: #000000;
+    --filet: #999999;
     --accent: #000000;
   }
 
@@ -255,32 +530,60 @@ output {
     font-size: 11pt;
   }
 
-  body {
+  .bandeau,
+  main {
     max-width: none;
-    padding: 0;
+    padding-inline: 0;
   }
 
-  header nav,
+  .bandeau,
   .evitement,
+  .photo,
   form,
   button,
   .minuteur,
+  .veille,
   .ingredients input {
     display: none !important;
   }
 
   a {
+    color: inherit;
     text-decoration: none;
   }
 
   /* Resserré pour qu'une recette tienne autant que possible sur une feuille. */
-  h1 {
-    margin-top: 0;
+  .entete {
+    padding-block: 0 1rem;
+  }
+
+  .entete h1 {
+    font-size: 2rem;
+  }
+
+  .infos {
+    gap: 0.5rem 2rem;
+    padding-block: 0.5rem;
+  }
+
+  .infos dd {
+    min-height: 0;
+    font-size: 1rem;
+  }
+
+  .colonnes {
+    display: block;
+    padding-top: 1rem;
   }
 
   h2 {
-    margin-top: 1rem;
-    padding-top: 0.5rem;
+    margin: 1rem 0 0.5rem;
+    font-size: 1.4rem;
+    break-after: avoid;
+  }
+
+  h3 {
+    break-after: avoid;
   }
 
   .ingredients {
@@ -289,22 +592,33 @@ output {
 
   .ingredients li {
     padding: 0.1rem 0;
-  }
-
-  .etapes li {
-    margin-bottom: 0.6rem;
-  }
-
-  h2,
-  h3 {
-    break-after: avoid;
-  }
-
-  li {
+    border: 0;
     break-inside: avoid;
   }
 
+  .groupe {
+    margin-top: 0.6rem;
+  }
+
+  .etapes li {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    column-gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    break-inside: avoid;
+  }
+
+  .etapes li::before {
+    font-size: 1.4rem;
+  }
+
+  .notes {
+    margin-top: 1rem;
+    padding: 0.5rem 0 0;
+    border-top: 1px solid #000000;
+  }
+
   .ingredients .fait {
+    color: inherit;
     text-decoration: none;
   }
 }

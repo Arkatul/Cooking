@@ -83,6 +83,7 @@
       const case_ = document.createElement('input');
       case_.type = 'checkbox';
       const texte = document.createElement('span');
+      texte.className = 'ligne';
       texte.append(...li.childNodes);
       const etiquette = document.createElement('label');
       etiquette.append(case_, texte);
@@ -186,6 +187,7 @@
       b.setAttribute('aria-pressed', String(Boolean(verrou)));
     });
     const paragraphe = document.createElement('p');
+    paragraphe.className = 'veille';
     paragraphe.append(b);
     article.querySelector('.etapes').before(paragraphe);
   }
