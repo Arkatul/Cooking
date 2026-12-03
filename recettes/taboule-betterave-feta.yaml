@@ -1,0 +1,35 @@
+titre: Taboulé betterave et feta
+categorie: salades
+portions: 2
+temps:
+  preparation: 20
+tags: [végétarien, buffet]
+
+ingredients:
+  - { id: semoule, nom: semoule moyenne, quantite: 200, unite: g }
+  - { id: eau, nom: eau bouillante, quantite: 200, unite: ml }
+  - { id: huile, nom: huile d'olive, quantite: 30, unite: ml }
+  - { id: mais, nom: maïs, quantite: 150, unite: g, note: égoutté }
+  - { id: feta, nom: feta, quantite: 150, unite: g, note: émiettée }
+  - { id: betterave, nom: betterave cuite, quantite: 200, unite: g, note: en dés }
+  - { id: concombre, nom: concombre, quantite: 1, note: épépiné et coupé en dés }
+  - { id: oignon, nom: oignon rouge, quantite: 1, note: émincé finement }
+  - { id: citron, nom: jus de citron, quantite: 45, unite: ml }
+  - { id: sel, nom: sel, quantite: 3, unite: g }
+  - { id: poivre, nom: poivre, quantite: 1, unite: g }
+  - { id: menthe, nom: menthe fraîche, quantite: 15, unite: g, note: ou persil }
+
+etapes:
+  - titre: Hydrater la semoule
+    texte: Verser {semoule} de semoule dans un saladier, ajouter {sel} de sel et {huile} d'huile d'olive, puis {eau} d'eau bouillante. Couvrir 5 minutes.
+    minuteur: 300
+  - titre: Égrener
+    texte: Égrener à la fourchette et laisser tiédir.
+  - titre: Ajouter les légumes
+    texte: Ajouter tous les légumes et la feta, mélanger délicatement.
+  - titre: Assaisonner
+    texte: Assaisonner avec {citron} de jus de citron, le poivre et la menthe. Ajuster selon le goût.
+  - titre: Servir
+    texte: Servir frais ou après 30 minutes au réfrigérateur.
+
+notes: "Peut se préparer 1 h 30 à l'avance : couvrir et réfrigérer. Ajouter la feta et le concombre de préférence au dernier moment pour garder texture et fraîcheur. Ressortir le taboulé 10 à 15 minutes avant de servir. Variantes : tomates cerises, olives noires, graines de grenade, trait de harissa."

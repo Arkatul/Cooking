@@ -1,0 +1,43 @@
+titre: Salade de pâtes à la niçoise au thon et maïs
+categorie: salades
+portions: 2
+temps:
+  repos: 15
+tags: [pâtes, buffet, thon]
+
+ingredients:
+  - { id: pates, nom: pâtes courtes, quantite: 220, unite: g, note: "farfalle, fusilli ou penne" }
+  - { id: thon, nom: thon à l'huile d'olive, quantite: 160, unite: g, note: égoutté }
+  - { id: oeufs, nom: œufs, quantite: 2 }
+  - { id: mais, nom: maïs en grains, quantite: 150, unite: g, note: égoutté }
+  - { id: haricots, nom: haricots verts, quantite: 100, unite: g }
+  - { id: olives, nom: olives noires, quantite: 60, unite: g, note: type niçoise ou Kalamata }
+  - { id: oignon, nom: oignon rouge, quantite: 0.5, note: émincé finement }
+  - { id: anchois, nom: filets d'anchois à l'huile, quantite: 4, note: facultatif }
+  - { id: basilic, nom: basilic frais, quantite: 10, unite: g }
+  - { id: roquette, nom: roquette ou mesclun, quantite: 30, unite: g, note: facultatif }
+  - { id: huile, nom: huile d'olive, quantite: 60, unite: ml, groupe: Vinaigrette }
+  - { id: vinaigre, nom: vinaigre de vin rouge, quantite: 15, unite: ml, groupe: Vinaigrette }
+  - { id: moutarde, nom: moutarde, quantite: 1, unite: cc, groupe: Vinaigrette }
+  - { id: ail, nom: gousse d'ail, quantite: 1, note: écrasée, groupe: Vinaigrette }
+  - { id: sel, nom: sel, quantite: 0.5, unite: cc, groupe: Vinaigrette }
+  - { id: poivre, nom: poivre, quantite: 1, unite: pincée, groupe: Vinaigrette }
+
+etapes:
+  - titre: Cuire les œufs
+    texte: Plonger les œufs dans l'eau bouillante et cuire 9 minutes. Les rafraîchir sous l'eau froide, écaler et couper en quartiers.
+    minuteur: 540
+  - titre: Cuire les haricots verts
+    texte: "Cuire {haricots} de haricots verts 5 à 6 minutes dans l'eau bouillante salée : ils doivent rester croquants. Rafraîchir à l'eau froide, puis couper en tronçons de 3 à 4 cm."
+    minuteur: 300
+  - titre: Cuire les pâtes
+    texte: Cuire {pates} de pâtes al dente selon le temps indiqué sur le paquet. Égoutter, rincer rapidement à l'eau froide et laisser tiédir.
+  - titre: Préparer la vinaigrette
+    texte: Fouetter ensemble {huile} d'huile d'olive, {vinaigre} de vinaigre, {moutarde} de moutarde, l'ail, le sel et le poivre.
+  - titre: Assembler
+    texte: Mélanger les pâtes avec la moitié de la vinaigrette. Ajouter les haricots verts, {mais} de maïs, l'oignon rouge, {olives} d'olives et {thon} de thon émietté en gros morceaux. Verser le reste de vinaigrette et mélanger délicatement. Ajouter la roquette si utilisée.
+  - titre: Finir et reposer
+    texte: Disposer les quartiers d'œufs, les anchois et le basilic par-dessus, sans trop remuer. Laisser reposer 15 à 20 minutes avant de servir.
+    minuteur: 900
+
+notes: "Pour une préparation à l'avance, garder le basilic et les œufs pour le dernier moment afin qu'ils restent frais. Variantes dans l'esprit niçois : quelques câpres ou un poivron rouge cru émincé. Se conserve 3 jours maximum au réfrigérateur."

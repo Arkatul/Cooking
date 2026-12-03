@@ -62,6 +62,9 @@ Le schéma fait foi. Points à connaître :
 - **Ingrédient sans quantité** (sel, poivre) : ni `quantite` ni `unite`, une
   `note` si utile.
 - **`note`** : précision courte sur l'ingrédient (découpe, variante, facultatif).
+- **`groupe`** : pour une recette en plusieurs préparations, nom du
+  sous-ensemble de l'ingrédient (`groupe: Vinaigrette`). Lister d'abord les
+  ingrédients sans groupe, puis chaque groupe d'un seul tenant.
 
 ## Conventions de rédaction
 
