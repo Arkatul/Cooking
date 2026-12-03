@@ -1,0 +1,59 @@
+titre: Poulet aigre-doux, riz et légumes croquants
+categorie: plats-principaux
+portions: 2
+temps:
+  preparation: 15
+  cuisson: 15
+tags: [poulet, wok, riz]
+materiel: [wok]
+
+ingredients:
+  - { id: poulet, nom: hauts de cuisse de poulet désossés, quantite: 300, unite: g, note: "ou blancs, en morceaux de 2-3 cm", groupe: Poulet }
+  - { id: fecule-poulet, nom: fécule de maïs, quantite: 25, unite: g, groupe: Poulet }
+  - { id: soja-poulet, nom: sauce soja, quantite: 15, unite: ml, groupe: Poulet }
+  - { id: huile-poulet, nom: huile neutre, quantite: 20, unite: ml, groupe: Poulet }
+  - { id: riz, nom: riz basmati, quantite: 150, unite: g, groupe: Riz }
+  - { id: eau, nom: eau, quantite: 225, unite: ml, groupe: Riz }
+  - { id: sel, nom: sel, quantite: 1, unite: pincée, groupe: Riz }
+  - { id: huile-legumes, nom: huile neutre, quantite: 10, unite: ml, groupe: Légumes }
+  - { id: carotte, nom: carotte, quantite: 1, note: en fines rondelles en biais, groupe: Légumes }
+  - { id: brocoli, nom: brocoli, quantite: 200, unite: g, note: en petits bouquets, groupe: Légumes }
+  - { id: oignon, nom: oignon, quantite: 1, note: en gros quartiers, groupe: Légumes }
+  - { id: poivron, nom: poivron rouge, quantite: 1, note: en carrés de 2 cm, groupe: Légumes }
+  - { id: ail, nom: gousses d'ail, quantite: 2, note: hachées, groupe: Légumes }
+  - { id: gingembre, nom: gingembre frais, quantite: 10, unite: g, note: râpé, groupe: Légumes }
+  - { id: ananas, nom: ananas en boîte au jus, quantite: 150, unite: g, note: "égoutté, en morceaux", groupe: Légumes }
+  - { id: jus, nom: jus de la boîte d'ananas, quantite: 80, unite: ml, groupe: Sauce }
+  - { id: ketchup, nom: ketchup, quantite: 45, unite: g, groupe: Sauce }
+  - { id: vinaigre, nom: vinaigre de riz, quantite: 45, unite: ml, note: ou de cidre, groupe: Sauce }
+  - { id: sucre, nom: sucre roux, quantite: 30, unite: g, groupe: Sauce }
+  - { id: soja-sauce, nom: sauce soja, quantite: 20, unite: ml, groupe: Sauce }
+  - { id: fecule-sauce, nom: fécule de maïs, quantite: 6, unite: g, groupe: Sauce }
+
+etapes:
+  - titre: À l'avance · La sauce
+    texte: Dans un bocal ou un bol, fouetter {jus} de jus d'ananas, {ketchup} de ketchup, {vinaigre} de vinaigre, {sucre} de sucre roux, {soja-sauce} de sauce soja et {fecule-sauce} de fécule de maïs jusqu'à dissolution. Couvrir et mettre au frais.
+  - titre: À l'avance · Les légumes
+    texte: "Couper la carotte en fines rondelles en biais et {brocoli} de brocoli en petits bouquets, et les mettre ensemble dans une boîte : ils cuisent en premier. Couper l'oignon en gros quartiers et le poivron en carrés de 2 cm dans une deuxième boîte. Hacher l'ail et râper {gingembre} de gingembre dans un petit ramequin filmé. Tout au frais."
+  - titre: À l'avance · L'ananas
+    texte: Égoutter {ananas} d'ananas (le jus est déjà dans la sauce), couper en morceaux si besoin, réserver au frais.
+  - titre: À l'avance · Le poulet
+    texte: Couper {poulet} de poulet en morceaux de 2-3 cm et les mélanger avec {soja-poulet} de sauce soja uniquement. Couvrir et mettre au frais. La fécule se met au dernier moment, sinon elle devient pâteuse et colle au wok.
+  - titre: À l'avance · Le riz
+    texte: Peser {riz} de riz basmati et le rincer, l'égoutter et le laisser dans la casserole avec son couvercle. Mesurer {eau} d'eau à côté.
+  - titre: Minute · Lancer le riz
+    texte: Verser {eau} d'eau et {sel} de sel sur le riz. Porter à ébullition, couvrir, cuire à feu très doux 10 minutes, puis laisser gonfler hors du feu, toujours à couvert, jusqu'au service.
+    minuteur: 600
+  - titre: Minute · Enrober et saisir le poulet
+    texte: Pendant que le riz cuit, saupoudrer {fecule-poulet} de fécule de maïs sur le poulet et remuer pour enrober. Chauffer {huile-poulet} d'huile neutre dans le wok à feu vif. Étaler le poulet en une seule couche, laisser dorer 2 minutes sans toucher, puis retourner et poursuivre 3 à 4 minutes jusqu'à ce qu'il soit doré et cuit à cœur. Réserver sur une assiette.
+    minuteur: 360
+  - titre: Minute · Sauter les légumes
+    texte: Dans le même wok, ajouter {huile-legumes} d'huile neutre. Faire sauter la boîte carotte-brocoli 2 minutes avec un trait d'eau pour créer un peu de vapeur, puis ajouter la boîte oignon-poivron et sauter encore 2 minutes. Finir avec l'ail et le gingembre, 30 secondes. Les légumes doivent rester croquants.
+    minuteur: 270
+  - titre: Minute · Lier
+    texte: Remettre le poulet, ajouter l'ananas, puis verser la sauce après l'avoir bien secouée ou refouettée (la fécule retombe au fond). Remuer 1 à 2 minutes à feu moyen-vif, jusqu'à ce que la sauce épaississe et nappe le tout.
+    minuteur: 90
+  - titre: Minute · Servir
+    texte: Égrainer le riz à la fourchette et servir aussitôt avec le poulet et les légumes.
+
+notes: "En deux temps : une mise en place de 15 minutes faisable jusqu'à 24 h avant, puis 15 minutes de cuisson minute au wok. Conservation de la mise en place : jusqu'à 24 h au réfrigérateur, poulet cru dans une boîte fermée séparée des légumes. Sortir le poulet et la sauce 15 minutes avant de cuire : un poulet trop froid refroidit le wok et dore mal. Wok antiadhésif : ne pas le surcharger, cuire le poulet en deux fois si besoin. Sans ananas : remplacer le jus par de l'eau, à volume égal, et augmenter le sucre d'un tiers. Version air fryer : poulet enrobé, légèrement huilé, 12 minutes à 200 °C en secouant à mi-cuisson, ajouté à la sauce au dernier moment. Goûter la sauce avant de servir : un trait de vinaigre si trop sucrée, une pincée de sucre si trop acide."
