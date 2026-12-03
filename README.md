@@ -3,9 +3,8 @@
 Recettes de cuisine en YAML structuré, publiées sous forme de dashboard de
 consultation : **<https://arkatul.github.io/Cooking/>**
 
-Le dashboard permet de chercher une recette par titre, ingrédient ou tag, de
-filtrer par catégorie, d'adapter les quantités au nombre de portions et de
-lancer les minuteurs des étapes.
+Chaque recette a sa page HTML, lisible sans CSS ni JavaScript et imprimable. Le
+JavaScript ajoute la recherche, les portions ajustables et les minuteurs.
 
 ## Organisation
 
@@ -14,7 +13,7 @@ lancer les minuteurs des étapes.
 | `recettes/` | Une recette par fichier YAML : la source de vérité. |
 | `schema/recette.schema.json` | Schéma de validation des recettes. |
 | `scripts/build.py` | Valide les recettes et génère le site dans `dist/`. |
-| `site/` | Le dashboard (HTML, CSS, JavaScript sans dépendance). |
+| `site/` | Gabarits HTML, feuille de style unique et JavaScript sans dépendance. |
 
 Le format des recettes et les conventions de rédaction sont décrits dans
 [`CLAUDE.md`](./CLAUDE.md).
