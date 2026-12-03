@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>$titre — Recettes</title>
+  <meta name="description" content="$description">
+  <link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">$json_ld</script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header>
+    <nav aria-label="Navigation">
+      <a href="../../">← Toutes les recettes</a>
+    </nav>
+  </header>
+  <main id="contenu">
+    <article data-portions="$portions">
+      <h1>$titre</h1>
+      <dl class="infos">
+$infos
+      </dl>
+      <section aria-labelledby="titre-ingredients">
+        <h2 id="titre-ingredients">Ingrédients</h2>
+$ingredients
+      </section>
+      <section aria-labelledby="titre-preparation">
+        <h2 id="titre-preparation">Préparation</h2>
+        <ol class="etapes">
+$etapes
+        </ol>
+      </section>
+$notes
+    </article>
+  </main>
+  <script src="../../app.js" defer></script>
+</body>
+</html>

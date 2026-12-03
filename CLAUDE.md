@@ -18,8 +18,10 @@ exige (`materiel`), rien de plus.
 |---|---|
 | `recettes/<slug>.yaml` | Une recette par fichier. Seule source de vérité. |
 | `schema/recette.schema.json` | Schéma JSON des recettes. |
-| `scripts/build.py` | Valide les recettes et génère `dist/` (site + `recettes.json`). |
-| `site/` | Dashboard statique (HTML, CSS, JS sans dépendance). |
+| `scripts/build.py` | Valide les recettes et génère `dist/` : l'accueil, une page HTML par recette (`recettes/<slug>/`) et `recettes.json`. |
+| `site/index.html`, `site/recette.html` | Gabarits des pages (`$variables` remplies par le build). |
+| `site/style.css` | Feuille de style unique, partagée par toutes les pages. |
+| `site/app.js` | Confort uniquement : portions, minuteurs, recherche. Sans dépendance. |
 | `.github/workflows/site.yml` | Valide sur chaque PR, publie sur Pages à chaque push sur `main`. |
 
 `dist/` est généré : ne jamais le committer.
@@ -52,7 +54,7 @@ source: Nom de la source, si la recette vient d'ailleurs.
 Le schéma fait foi. Points à connaître :
 
 - **Slug** : nom de fichier en minuscules, sans accents, mots séparés par des
-  tirets. Il sert d'URL (`#/chili-con-carne`) : ne pas le renommer sans raison.
+  tirets. Il sert d'URL (`recettes/chili-con-carne/`) : ne pas le renommer sans raison.
 - **`{id}` dans une étape** insère la *quantité* de l'ingrédient (« 800 g »),
   mise à l'échelle selon les portions choisies. Le nom s'écrit en toutes lettres
   après : `{hache} de viande hachée`. Un `{id}` doit désigner un ingrédient qui
@@ -83,6 +85,25 @@ Le schéma fait foi. Points à connaître :
 - Pas d'image liée depuis un site tiers.
 - Toute recette ajoutée ou modifiée garde ses étapes complètes : pas de renvoi
   du type « comme la version précédente ».
+
+## Règles du site
+
+Le design suit les principes du Brutalist Web Design et vise WCAG 2.2 AA.
+Toute modification de `site/` ou des gabarits doit les conserver :
+
+- Les pages générées sont complètes et lisibles **sans CSS ni JavaScript**. Le
+  JavaScript n'ajoute que du confort ; aucune information ne dépend de lui.
+- Trois couleurs en variables CSS (`--texte`, `--fond`, `--accent`), en clair et
+  en sombre, contraste d'au moins 4,5:1. Polices système. Pas de décoration
+  sans fonction ; les liens sont soulignés.
+- Mobile d'abord, colonne de lecture de 65ch, taille de base 20 px, interligne 1,5.
+- HTML sémantique : un seul `h1` par page, titres sans saut de niveau.
+- Chaque recette porte ses données `schema.org/Recipe` en JSON-LD ; seuls les
+  temps connus y figurent.
+- Les anciennes adresses `#/slug` sont redirigées par l'accueil : ne pas retirer
+  ce script, ni changer l'adresse `recettes/<slug>/`.
+- Avant de livrer : pages valides au Nu Html Checker (le moteur du validateur
+  W3C), rendu vérifié en mobile, écran large, thème sombre et impression.
 
 ## Correspondance avec le widget de recette du chat
 

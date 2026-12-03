@@ -1,25 +1,12 @@
+// Confort ajouté par-dessus des pages HTML complètes : portions ajustables,
+// cases à cocher, minuteurs, écran allumé, recherche. Sans ce script, toutes
+// les recettes restent lisibles telles que générées.
 (() => {
   'use strict';
 
-  const UNITES = { g: 'g', kg: 'kg', ml: 'ml', cl: 'cl', l: 'l', cc: 'c. à c.', cs: 'c. à s.' };
   const INSECABLE = ' ';
-
-  const vue = document.getElementById('vue');
-  const compteur = document.getElementById('compteur');
-
-  let donnees = null;
-  const filtre = { q: '', cat: '' };
-  const portionsChoisies = new Map(); // slug -> nombre de portions choisi
-  const minuteursActifs = new Set(); // identifiants setInterval
-  let contexteAudio = null;
-  let verrouEcran = null;
-
-  // ---------- Utilitaires ----------
-
-  const echapper = (texte) =>
-    String(texte).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  const normaliser = (texte) => texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  // Libellés des unités. À garder identiques à ceux de scripts/build.py.
+  const UNITES = { g: 'g', kg: 'kg', ml: 'ml', cl: 'cl', l: 'l', cc: 'c. à c.', cs: 'c. à s.' };
 
   const virgule = (n) => String(n).replace('.', ',');
 
@@ -31,198 +18,78 @@
     return Math.round(n * 100) / 100;
   }
 
-  function quantite(ingredient, facteur) {
-    if (ingredient.quantite == null) return '';
+  function texteQuantite(element, facteur) {
+    const base = Number(element.dataset.q);
+    const max = element.dataset.qmax ? Number(element.dataset.qmax) : null;
+    const unite = element.dataset.u;
     // Au nombre de portions d'origine, on affiche la valeur exacte de la recette.
     const afficher = (v) => virgule(facteur === 1 ? v : arrondir(v * facteur));
-    let texte = afficher(ingredient.quantite);
-    if (ingredient.quantite_max != null) texte += '–' + afficher(ingredient.quantite_max);
-    if (ingredient.unite === 'pincée') {
-      const plusieurs = (ingredient.quantite_max ?? ingredient.quantite) * facteur >= 2;
-      texte += INSECABLE + (plusieurs ? 'pincées' : 'pincée');
-    } else if (ingredient.unite) {
-      texte += INSECABLE + UNITES[ingredient.unite];
+    let texte = afficher(base);
+    if (max !== null) texte += '–' + afficher(max);
+    if (unite === 'pincée') {
+      texte += INSECABLE + ((max ?? base) * facteur >= 2 ? 'pincées' : 'pincée');
+    } else if (unite) {
+      texte += INSECABLE + UNITES[unite];
     }
     return texte;
   }
 
-  function duree(minutes) {
-    if (minutes < 60) return `${minutes}${INSECABLE}min`;
-    const h = Math.floor(minutes / 60);
-    const m = minutes % 60;
-    return m ? `${h}${INSECABLE}h${INSECABLE}${String(m).padStart(2, '0')}` : `${h}${INSECABLE}h`;
-  }
-
-  function lignesTemps(recette) {
-    const t = recette.temps || {};
-    return [
-      t.preparation && `Préparation ${duree(t.preparation)}`,
-      t.cuisson && `Cuisson ${duree(t.cuisson)}`,
-      t.repos && `Repos ${duree(t.repos)}`,
-    ].filter(Boolean);
-  }
-
-  function portionsBase(recette) {
-    if (recette.portion_unite) return `${recette.portions} ${recette.portion_unite}`;
-    return `${recette.portions} ${recette.portions > 1 ? 'personnes' : 'personne'}`;
-  }
-
-  function libellePortions(recette) {
-    const unite = recette.portion_unite || 'personnes';
-    return unite.charAt(0).toUpperCase() + unite.slice(1);
-  }
-
-  // ---------- Liste ----------
-
-  function correspond(recette) {
-    if (filtre.cat && recette.categorie !== filtre.cat) return false;
-    const mots = normaliser(filtre.q).split(/\s+/).filter(Boolean);
-    return mots.every((mot) => recette.index.includes(mot));
-  }
-
-  function carte(recette) {
-    const meta = [portionsBase(recette), ...lignesTemps(recette)];
-    return `<li><a class="carte" href="#/${recette.slug}">
-      <h3>${echapper(recette.titre)}</h3>
-      <p class="meta">${meta.map((m) => `<span>${echapper(m)}</span>`).join('')}</p>
-    </a></li>`;
-  }
-
-  function majResultats() {
-    const trouvees = donnees.recettes.filter(correspond);
-    const blocs = donnees.categories
-      .map((categorie) => {
-        const recettes = trouvees.filter((r) => r.categorie === categorie.id);
-        if (!recettes.length) return '';
-        return `<h2 class="rubrique">${echapper(categorie.nom)}</h2>
-          <ul class="grille">${recettes.map(carte).join('')}</ul>`;
-      })
-      .join('');
-    document.getElementById('resultats').innerHTML =
-      blocs || '<p class="etat">Aucune recette ne correspond.</p>';
-    const total = donnees.recettes.length;
-    compteur.textContent =
-      trouvees.length === total
-        ? `${total} recette${total > 1 ? 's' : ''}`
-        : `${trouvees.length} sur ${total}`;
-  }
-
-  function afficherListe() {
-    document.title = 'Recettes';
-    const puce = (id, nom) =>
-      `<button class="puce" type="button" data-cat="${id}" aria-pressed="${filtre.cat === id}">${echapper(nom)}</button>`;
-    vue.innerHTML = `
-      <input class="recherche" type="search" value="${echapper(filtre.q)}"
-        placeholder="Chercher une recette, un ingrédient, un tag…" aria-label="Chercher une recette">
-      <div class="filtres" role="group" aria-label="Catégories">
-        ${puce('', 'Toutes')}${donnees.categories.map((c) => puce(c.id, c.nom)).join('')}
-      </div>
-      <div id="resultats"></div>`;
-
-    vue.querySelector('.recherche').addEventListener('input', (e) => {
-      filtre.q = e.target.value;
-      majResultats();
-    });
-    vue.querySelector('.filtres').addEventListener('click', (e) => {
-      const bouton = e.target.closest('.puce');
-      if (!bouton) return;
-      filtre.cat = bouton.dataset.cat;
-      vue.querySelectorAll('.puce').forEach((p) => p.setAttribute('aria-pressed', p === bouton));
-      majResultats();
-    });
-    majResultats();
+  function bouton(texte, etiquette) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = texte;
+    if (etiquette) b.setAttribute('aria-label', etiquette);
+    return b;
   }
 
   // ---------- Recette ----------
 
-  function afficherRecette(recette) {
-    document.title = `${recette.titre} · Recettes`;
-    compteur.textContent = '';
-    const parId = new Map(recette.ingredients.map((i) => [i.id, i]));
-    const temps = lignesTemps(recette);
+  function preparerPortions(article) {
+    const base = Number(article.dataset.portions);
+    const cellule = document.getElementById('portions');
+    const unite = cellule.dataset.unite;
+    const quantites = article.querySelectorAll('.qte[data-q]');
+    let n = base;
 
-    let groupeCourant;
-    const ingredients = recette.ingredients
-      .map((i) => {
-        const entete =
-          i.groupe && i.groupe !== groupeCourant ? `<li class="groupe">${echapper(i.groupe)}</li>` : '';
-        groupeCourant = i.groupe;
-        return `${entete}<li><label>
-          <input type="checkbox">
-          <span class="qte" data-ing="${i.id}"></span>
-          <span>${echapper(i.nom)}${i.note ? `<span class="note">${echapper(i.note)}</span>` : ''}</span>
-        </label></li>`;
-      })
-      .join('');
+    const moins = bouton('−', 'Diminuer les portions');
+    const plus = bouton('+', 'Augmenter les portions');
+    const sortie = document.createElement('output');
+    const libelle = document.createElement('span');
+    cellule.replaceChildren(moins, ' ', sortie, ' ', plus, ' ', libelle);
 
-    const etapes = recette.etapes
-      .map((e) => {
-        const texte = echapper(e.texte).replace(
-          /\{([a-z0-9-]+)\}/g,
-          (_, id) => `<span class="qte" data-ing="${id}"></span>`
-        );
-        const minuteur = e.minuteur
-          ? `<button class="minuteur" type="button" data-secondes="${e.minuteur}"></button>`
-          : '';
-        return `<li><h3>${echapper(e.titre)}</h3><p>${texte}</p>${minuteur}</li>`;
-      })
-      .join('');
-
-    vue.innerHTML = `<article class="recette">
-      <a class="retour" href="#/">← Toutes les recettes</a>
-      <h1>${echapper(recette.titre)}</h1>
-      ${temps.length ? `<p class="meta">${temps.map((t) => `<span>${echapper(t)}</span>`).join('')}</p>` : ''}
-      ${recette.tags ? `<ul class="tags">${recette.tags.map((t) => `<li>${echapper(t)}</li>`).join('')}</ul>` : ''}
-      <div class="colonnes">
-        <section class="panneau" aria-label="Ingrédients">
-          <h2>Ingrédients</h2>
-          <div class="portions">
-            <button type="button" data-pas="-1" aria-label="Diminuer les portions">−</button>
-            <output aria-live="polite"></output>
-            <button type="button" data-pas="1" aria-label="Augmenter les portions">+</button>
-          </div>
-          <ul class="ingredients">${ingredients}</ul>
-          ${recette.materiel ? `<p class="materiel">Matériel : ${echapper(recette.materiel.join(', '))}</p>` : ''}
-        </section>
-        <section aria-label="Préparation">
-          <h2>Préparation</h2>
-          <ol class="etapes">${etapes}</ol>
-          ${recette.notes ? `<p class="notes">${echapper(recette.notes)}</p>` : ''}
-          <button class="veille" type="button" aria-pressed="false" hidden>Garder l'écran allumé</button>
-        </section>
-      </div>
-    </article>`;
-
-    const sortie = vue.querySelector('.portions output');
-    const moins = vue.querySelector('[data-pas="-1"]');
-
-    function majQuantites() {
-      const n = portionsChoisies.get(recette.slug) ?? recette.portions;
-      const facteur = n / recette.portions;
-      vue.querySelectorAll('[data-ing]').forEach((el) => {
-        el.textContent = quantite(parId.get(el.dataset.ing), facteur);
+    function maj() {
+      const facteur = n / base;
+      quantites.forEach((el) => {
+        el.textContent = texteQuantite(el, facteur);
       });
-      sortie.textContent = `${libellePortions(recette)} : ${n}`;
-      sortie.classList.toggle('modifie', n !== recette.portions);
+      sortie.textContent = n;
+      libelle.textContent = unite || (n > 1 ? 'personnes' : 'personne');
       moins.disabled = n <= 1;
     }
 
-    vue.querySelector('.portions').addEventListener('click', (e) => {
-      const bouton = e.target.closest('button');
-      if (!bouton) return;
-      const n = (portionsChoisies.get(recette.slug) ?? recette.portions) + Number(bouton.dataset.pas);
-      portionsChoisies.set(recette.slug, Math.max(1, n));
-      majQuantites();
+    moins.addEventListener('click', () => {
+      n = Math.max(1, n - 1);
+      maj();
     });
-
-    vue.querySelectorAll('.minuteur').forEach(preparerMinuteur);
-    preparerVeille(vue.querySelector('.veille'));
-    majQuantites();
-    window.scrollTo(0, 0);
-    vue.focus({ preventScroll: true });
+    plus.addEventListener('click', () => {
+      n += 1;
+      maj();
+    });
+    maj();
   }
 
-  // ---------- Minuteurs ----------
+  function preparerCases(article) {
+    article.querySelectorAll('.ingredients li').forEach((li) => {
+      const case_ = document.createElement('input');
+      case_.type = 'checkbox';
+      const texte = document.createElement('span');
+      texte.append(...li.childNodes);
+      const etiquette = document.createElement('label');
+      etiquette.append(case_, texte);
+      li.append(etiquette);
+      case_.addEventListener('change', () => texte.classList.toggle('fait', case_.checked));
+    });
+  }
 
   function horloge(secondes) {
     const h = Math.floor(secondes / 3600);
@@ -232,136 +99,145 @@
     return h ? `${h}:${mmss}` : mmss;
   }
 
-  function bip() {
+  let contexteAudio = null;
+
+  function ouvrirAudio() {
     try {
       contexteAudio = contexteAudio || new (window.AudioContext || window.webkitAudioContext)();
-      [0, 0.35, 0.7].forEach((decalage) => {
-        const oscillateur = contexteAudio.createOscillator();
-        const gain = contexteAudio.createGain();
-        oscillateur.frequency.value = 880;
-        gain.gain.value = 0.2;
-        oscillateur.connect(gain).connect(contexteAudio.destination);
-        oscillateur.start(contexteAudio.currentTime + decalage);
-        oscillateur.stop(contexteAudio.currentTime + decalage + 0.2);
-      });
+      contexteAudio.resume();
     } catch (erreur) {
-      /* pas de son disponible : l'état visuel suffit */
+      contexteAudio = null; // pas de son disponible : l'état affiché suffit
     }
   }
 
-  function preparerMinuteur(bouton) {
-    const total = Number(bouton.dataset.secondes);
+  function bip() {
+    if (!contexteAudio) return;
+    [0, 0.35, 0.7].forEach((decalage) => {
+      const oscillateur = contexteAudio.createOscillator();
+      const gain = contexteAudio.createGain();
+      oscillateur.frequency.value = 880;
+      gain.gain.value = 0.2;
+      oscillateur.connect(gain).connect(contexteAudio.destination);
+      oscillateur.start(contexteAudio.currentTime + decalage);
+      oscillateur.stop(contexteAudio.currentTime + decalage + 0.2);
+    });
+  }
+
+  function preparerMinuteur(paragraphe) {
+    const total = Number(paragraphe.dataset.secondes);
+    const repos = paragraphe.textContent;
+    const b = bouton(repos);
+    b.className = 'minuteur';
+    // Annonce la fin du minuteur aux lecteurs d'écran.
+    const annonce = document.createElement('span');
+    annonce.setAttribute('role', 'status');
+    paragraphe.replaceWith(b, annonce);
     let intervalle = null;
 
-    function repos() {
-      bouton.className = 'minuteur';
-      bouton.textContent = `⏱ Minuteur ${duree(Math.round(total / 60))}`;
-    }
-
-    function arreter() {
+    function arreter(texte) {
       clearInterval(intervalle);
-      minuteursActifs.delete(intervalle);
       intervalle = null;
+      b.classList.remove('actif');
+      b.textContent = texte;
     }
 
-    bouton.addEventListener('click', () => {
+    b.addEventListener('click', () => {
+      annonce.textContent = '';
       if (intervalle) {
-        arreter();
-        repos();
+        arreter(repos);
         return;
       }
-      if (bouton.classList.contains('fini')) {
-        repos();
+      if (b.textContent !== repos) {
+        b.textContent = repos;
         return;
       }
-      // Créer le contexte audio pendant le clic : les navigateurs l'exigent pour autoriser le son.
-      try {
-        contexteAudio = contexteAudio || new (window.AudioContext || window.webkitAudioContext)();
-        contexteAudio.resume();
-      } catch (erreur) {
-        /* sans importance */
-      }
+      // Le son n'est autorisé par les navigateurs que s'il est préparé pendant un clic.
+      ouvrirAudio();
       const fin = Date.now() + total * 1000;
-      bouton.classList.add('actif');
+      b.classList.add('actif');
       const tic = () => {
         const reste = Math.ceil((fin - Date.now()) / 1000);
         if (reste <= 0) {
-          arreter();
-          bouton.className = 'minuteur fini';
-          bouton.textContent = '✓ Terminé';
+          arreter('Terminé — remettre à zéro');
+          annonce.textContent = ' Minuteur terminé.';
           bip();
           return;
         }
-        bouton.textContent = `⏱ ${horloge(reste)} · arrêter`;
+        b.textContent = `${horloge(reste)} — arrêter`;
       };
       intervalle = setInterval(tic, 250);
-      minuteursActifs.add(intervalle);
       tic();
     });
-
-    repos();
   }
 
-  function arreterMinuteurs() {
-    minuteursActifs.forEach(clearInterval);
-    minuteursActifs.clear();
-  }
-
-  // ---------- Écran allumé ----------
-
-  async function relacherVerrou() {
-    if (!verrouEcran) return;
-    try {
-      await verrouEcran.release();
-    } catch (erreur) {
-      /* déjà relâché */
-    }
-    verrouEcran = null;
-  }
-
-  function preparerVeille(bouton) {
+  function preparerVeille(article) {
     if (!('wakeLock' in navigator)) return;
-    bouton.hidden = false;
-    bouton.addEventListener('click', async () => {
-      if (verrouEcran) {
-        await relacherVerrou();
+    const libelle = "Garder l'écran allumé";
+    const b = bouton(libelle);
+    b.setAttribute('aria-pressed', 'false');
+    let verrou = null;
+    b.addEventListener('click', async () => {
+      if (verrou) {
+        await verrou.release().catch(() => {});
+        verrou = null;
       } else {
-        try {
-          verrouEcran = await navigator.wakeLock.request('screen');
-        } catch (erreur) {
-          verrouEcran = null;
-        }
+        verrou = await navigator.wakeLock.request('screen').catch(() => null);
       }
-      bouton.setAttribute('aria-pressed', Boolean(verrouEcran));
-      bouton.textContent = verrouEcran ? "✓ L'écran reste allumé" : "Garder l'écran allumé";
+      b.setAttribute('aria-pressed', String(Boolean(verrou)));
     });
+    const paragraphe = document.createElement('p');
+    paragraphe.append(b);
+    article.querySelector('.etapes').before(paragraphe);
   }
 
-  // ---------- Navigation ----------
+  // ---------- Accueil : recherche ----------
 
-  function router() {
-    arreterMinuteurs();
-    relacherVerrou();
-    const correspondance = location.hash.match(/^#\/([a-z0-9-]+)$/);
-    const recette = correspondance && donnees.recettes.find((r) => r.slug === correspondance[1]);
-    if (recette) afficherRecette(recette);
-    else afficherListe();
-  }
+  function preparerRecherche(liste) {
+    const normaliser = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const lignes = [...liste.querySelectorAll('li[data-index]')];
+    const sections = [...liste.querySelectorAll('section')];
 
-  fetch('recettes.json')
-    .then((reponse) => {
-      if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
-      return reponse.json();
-    })
-    .then((json) => {
-      donnees = json;
-      donnees.recettes.forEach((r) => {
-        r.index = normaliser([r.titre, ...(r.tags || []), ...r.ingredients.map((i) => i.nom)].join(' '));
+    const formulaire = document.createElement('form');
+    formulaire.setAttribute('role', 'search');
+    formulaire.addEventListener('submit', (e) => e.preventDefault());
+    const etiquette = document.createElement('label');
+    etiquette.htmlFor = 'recherche';
+    etiquette.textContent = 'Chercher une recette, un ingrédient ou un mot-clé';
+    const champ = document.createElement('input');
+    champ.type = 'search';
+    champ.id = 'recherche';
+    champ.autocomplete = 'off';
+    const resultat = document.createElement('p');
+    resultat.setAttribute('role', 'status');
+    formulaire.append(etiquette, champ, resultat);
+    liste.prepend(formulaire);
+
+    champ.addEventListener('input', () => {
+      const mots = normaliser(champ.value).split(/\s+/).filter(Boolean);
+      let visibles = 0;
+      lignes.forEach((li) => {
+        li.hidden = !mots.every((mot) => li.dataset.index.includes(mot));
+        if (!li.hidden) visibles += 1;
       });
-      window.addEventListener('hashchange', router);
-      router();
-    })
-    .catch((erreur) => {
-      vue.innerHTML = `<p class="etat">Impossible de charger les recettes (${echapper(erreur.message)}).</p>`;
+      sections.forEach((section) => {
+        section.hidden = !section.querySelector('li[data-index]:not([hidden])');
+      });
+      if (!mots.length) resultat.textContent = '';
+      else if (!visibles) resultat.textContent = 'Aucune recette ne correspond.';
+      else resultat.textContent = `${visibles} recette${visibles > 1 ? 's' : ''} sur ${lignes.length}.`;
     });
+  }
+
+  // ---------- Démarrage ----------
+
+  const article = document.querySelector('article[data-portions]');
+  if (article) {
+    preparerPortions(article);
+    preparerCases(article);
+    article.querySelectorAll('.minuteur[data-secondes]').forEach(preparerMinuteur);
+    preparerVeille(article);
+  }
+
+  const liste = document.querySelector('[data-liste]');
+  if (liste) preparerRecherche(liste);
 })();

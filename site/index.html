@@ -5,16 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Recettes</title>
+  <meta name="description" content="$description">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Anciennes adresses (#/slug) : redirection vers la page de la recette.
+    (function () {
+      var slugs = $slugs;
+      var slug = location.hash.slice(2);
+      if (location.hash.slice(0, 2) === '#/' && slugs.indexOf(slug) !== -1) {
+        location.replace('recettes/' + slug + '/');
+      }
+    })();
+  </script>
 </head>
 <body>
-  <header class="bandeau">
-    <a class="marque" href="#/">Recettes</a>
-    <span class="compteur" id="compteur"></span>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header>
+    <h1>Recettes</h1>
+    <p>$compte</p>
+    <nav aria-label="Catégories">
+      <ul>
+$navigation
+      </ul>
+    </nav>
   </header>
-  <main id="vue" tabindex="-1">
-    <p class="etat">Chargement…</p>
+  <main id="contenu" data-liste>
+$sections
   </main>
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
