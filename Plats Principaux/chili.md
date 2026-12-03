@@ -7,6 +7,7 @@
 |--------------------|----------|
 | Viande hachée      | 800g     |
 | Oignon             | 2        |
+| Ail                | 2 gousses |
 | Poivron            | 1        |
 | Haricots rouges    | 600g     |
 | Tomates en dés     | 400g     |
@@ -25,11 +26,11 @@
 ## Étapes
 
 1. Dans une grande poêle, faire chauffer l'huile d'olive à feu moyen.
-2. Ajouter l'oignon et l'ail finement émincés ainsi que le poivron coupés en dés et faire revenir pendant quelques minutes.
+2. Ajouter l'oignon et l'ail finement émincés ainsi que le poivron coupé en dés et faire revenir pendant quelques minutes.
 3. Ajouter la viande hachée et la faire cuire jusqu'à ce qu'elle soit bien dorée.
-4. Ajouter les tomates en dés, le concentré de tomate, le piment, les épices. Mélanger le tout.
+4. Ajouter les tomates en dés, le concentré de tomate, le bouillon de bœuf, le piment, les épices, le sel et le poivre. Mélanger le tout.
 5. Laisser mijoter à feu très doux pendant minimum une heure, en remuant de temps en temps.
 6. 20 minutes avant de servir, ajouter les haricots
-7. Servir chaud avec les fromage à côté et garnir de coriandre fraîche si désiré.
+7. Servir chaud avec le fromage à côté et garnir de coriandre fraîche si désiré.
 
 Bon appétit !
