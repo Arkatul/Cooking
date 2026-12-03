@@ -141,14 +141,18 @@
     const parId = new Map(recette.ingredients.map((i) => [i.id, i]));
     const temps = lignesTemps(recette);
 
+    let groupeCourant;
     const ingredients = recette.ingredients
-      .map(
-        (i) => `<li><label>
+      .map((i) => {
+        const entete =
+          i.groupe && i.groupe !== groupeCourant ? `<li class="groupe">${echapper(i.groupe)}</li>` : '';
+        groupeCourant = i.groupe;
+        return `${entete}<li><label>
           <input type="checkbox">
           <span class="qte" data-ing="${i.id}"></span>
           <span>${echapper(i.nom)}${i.note ? `<span class="note">${echapper(i.note)}</span>` : ''}</span>
-        </label></li>`
-      )
+        </label></li>`;
+      })
       .join('');
 
     const etapes = recette.etapes

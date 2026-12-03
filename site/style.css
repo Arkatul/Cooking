@@ -233,6 +233,17 @@ main {
   cursor: pointer;
 }
 
+.ingredients .groupe {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--trait);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--encre-douce);
+}
+
 .ingredients input { accent-color: var(--ok); }
 .ingredients .qte { font-weight: 600; font-variant-numeric: tabular-nums; }
 .ingredients .note { display: block; color: var(--encre-douce); font-size: 0.85rem; }

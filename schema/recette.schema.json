@@ -62,7 +62,12 @@
             "exclusiveMinimum": 0
           },
           "unite": { "enum": ["g", "kg", "ml", "cl", "l", "cc", "cs", "pincée"] },
-          "note": { "type": "string", "minLength": 1 }
+          "note": { "type": "string", "minLength": 1 },
+          "groupe": {
+            "description": "Sous-ensemble de la recette auquel appartient l'ingrédient (« Vinaigrette », « Garniture »). Les ingrédients d'un même groupe se suivent.",
+            "type": "string",
+            "minLength": 1
+          }
         },
         "dependentRequired": {
           "unite": ["quantite"],
