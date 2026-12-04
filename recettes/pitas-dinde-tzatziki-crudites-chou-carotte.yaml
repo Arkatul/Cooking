@@ -1,0 +1,56 @@
+titre: Pitas de dinde, tzatziki et crudités chou-carotte
+categorie: plats-principaux
+portions: 4
+portion_unite: pitas
+temps:
+  cuisson: 8
+  repos: 60
+tags: [dinde, pita, tzatziki, crudités]
+materiel: [poêle, râpe]
+
+ingredients:
+  - { id: pitas, nom: pains pita, quantite: 4 }
+  - { id: poivre, nom: poivre, note: au goût }
+  - { id: chou, nom: chou blanc, quantite: 200, unite: g, note: émincé très fin, groupe: Crudités }
+  - { id: sel-chou, nom: sel fin, quantite: 0.5, unite: cc, groupe: Crudités }
+  - { id: vinaigre, nom: vinaigre blanc, quantite: 20, unite: ml, note: ou de vin blanc, groupe: Crudités }
+  - { id: sucre, nom: sucre, quantite: 1, unite: pincée, groupe: Crudités }
+  - { id: carottes, nom: carottes râpées, quantite: 150, unite: g, groupe: Crudités }
+  - { id: huile-crudites, nom: huile d'olive, quantite: 20, unite: ml, groupe: Crudités }
+  - { id: dinde, nom: escalopes de dinde, quantite: 300, unite: g, note: en lanières, groupe: Dinde }
+  - { id: huile-dinde, nom: huile d'olive, quantite: 15, unite: ml, groupe: Dinde }
+  - { id: citron-dinde, nom: jus de citron, quantite: 15, unite: ml, groupe: Dinde }
+  - { id: paprika, nom: paprika fumé, quantite: 1, unite: cc, groupe: Dinde }
+  - { id: cumin, nom: cumin moulu, quantite: 0.5, unite: cc, groupe: Dinde }
+  - { id: origan, nom: origan séché, quantite: 1, unite: cc, groupe: Dinde }
+  - { id: ail-dinde, nom: gousses d'ail, quantite: 1, note: râpée, groupe: Dinde }
+  - { id: sel-dinde, nom: sel fin, quantite: 0.5, unite: cc, groupe: Dinde }
+  - { id: yaourt, nom: yaourt grec, quantite: 250, unite: g, groupe: Tzatziki }
+  - { id: concombre, nom: concombre, quantite: 150, unite: g, groupe: Tzatziki }
+  - { id: ail-tzatziki, nom: gousses d'ail, quantite: 1, note: râpée, groupe: Tzatziki }
+  - { id: citron-tzatziki, nom: jus de citron, quantite: 15, unite: ml, groupe: Tzatziki }
+  - { id: huile-tzatziki, nom: huile d'olive, quantite: 10, unite: ml, groupe: Tzatziki }
+  - { id: herbes, nom: menthe ou aneth frais, quantite: 5, unite: g, note: ciselé, groupe: Tzatziki }
+  - { id: sel-tzatziki, nom: sel fin, note: "une pincée pour le concombre, puis au goût", groupe: Tzatziki }
+
+etapes:
+  - titre: Assouplir le chou
+    texte: Mélanger {chou} de chou blanc émincé très fin avec {sel-chou} de sel et masser 1 à 2 minutes à pleines mains, jusqu'à ce qu'il devienne brillant et souple. Ajouter {vinaigre} de vinaigre et {sucre} de sucre, mélanger. Laisser reposer 1 heure minimum (idéalement 3 à 4 heures ou la veille, au réfrigérateur).
+    minuteur: 3600
+  - titre: Mariner la dinde
+    texte: Mélanger {dinde} de dinde en lanières avec {huile-dinde} d'huile d'olive, {citron-dinde} de jus de citron, {paprika} de paprika fumé, {cumin} de cumin moulu, {origan} d'origan séché, l'ail râpé de la marinade et {sel-dinde} de sel. Laisser mariner au frais, 20 minutes minimum (jusqu'à 24 heures).
+    minuteur: 1200
+  - titre: Dégorger le concombre
+    texte: Râper {concombre} de concombre côté gros trous, saler d'une pincée, laisser 10 minutes puis presser fort dans la main ou un linge. C'est ce qui évite un tzatziki liquide.
+    minuteur: 600
+  - titre: Monter le tzatziki
+    texte: Mélanger {yaourt} de yaourt grec avec le concombre pressé, l'ail râpé du tzatziki, {citron-tzatziki} de jus de citron, {huile-tzatziki} d'huile d'olive et {herbes} de menthe ou d'aneth ciselé. Saler, poivrer, réserver au frais.
+  - titre: Finir les crudités
+    texte: Égoutter le chou, ajouter {carottes} de carottes râpées et {huile-crudites} d'huile d'olive. Poivrer, goûter avant de resaler.
+  - titre: Saisir la dinde
+    texte: Chauffer une poêle très fort, sans matière grasse ajoutée. Cuire la dinde en une seule couche 6 à 8 minutes sans trop remuer, pour bien colorer.
+    minuteur: 360
+  - titre: Chauffer et garnir
+    texte: Réchauffer les pains pita 1 à 2 minutes au grille-pain ou à la poêle. Ouvrir, tartiner de tzatziki, ajouter les crudités puis la dinde, et finir par une cuillère de tzatziki.
+
+notes: "Dinde marinée paprika-cumin, tzatziki au yaourt grec et chou blanc assoupli au vinaigre, façon snack pita. Tout se prépare à l'avance, la cuisson se fait au dernier moment. Citron : le total des deux jus représente environ un demi à un citron selon sa taille, pour les quantités de base. À l'avance : chou, marinade et tzatziki tiennent 24 heures au réfrigérateur. Ajouter les carottes et les herbes fraîches au dernier moment. Variantes : une pincée de piment ou de sumac sur la dinde, quelques rondelles d'oignon rouge dans les crudités."
