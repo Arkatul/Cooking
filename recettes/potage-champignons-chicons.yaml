@@ -1,0 +1,34 @@
+titre: Potage champignons et chicons
+categorie: plats-principaux
+portions: 4
+temps:
+  cuisson: 30
+tags: [potage, soupe, champignons, chicons, légumes]
+
+ingredients:
+  - { id: chicons, nom: chicons, quantite: 4, note: environ 500 g }
+  - { id: champignons, nom: champignons, quantite: 250, quantite_max: 300, unite: g, note: environ 1 ravier }
+  - { id: oignon, nom: oignon, quantite: 1 }
+  - { id: pdt, nom: pomme de terre moyenne, quantite: 1, note: pour lier le potage }
+  - { id: bouillon, nom: bouillon, quantite: 800, unite: ml }
+  - { id: beurre, nom: beurre, note: pour dorer et faire suer }
+  - { id: creme, nom: crème, note: 'pour finir, facultatif' }
+  - { id: sucre, nom: sucre, note: 'une pincée si le potage reste amer, facultatif' }
+  - { id: sel, nom: sel, note: selon le goût }
+  - { id: poivre, nom: poivre, note: selon le goût }
+
+etapes:
+  - titre: Préparer les légumes
+    texte: Couper la base brunie des chicons et retirer le petit cône amer au pied, puis les émincer. Émincer les champignons. Éplucher l'oignon et la pomme de terre et les couper en dés.
+  - titre: Dorer les champignons
+    texte: Dans une casserole, faire dorer les champignons à feu vif dans du beurre, sans les faire bouillir dans leur eau. Les réserver.
+  - titre: Faire suer les chicons
+    texte: Dans la même casserole, faire suer l'oignon et les chicons dans un peu de beurre à feu moyen, environ 10 minutes, jusqu'à ce qu'ils soient tendres et moins amers.
+    minuteur: 600
+  - titre: Mouiller et cuire
+    texte: Ajouter la pomme de terre, les champignons réservés et {bouillon} de bouillon. Laisser cuire à feu moyen, environ 20 minutes, jusqu'à ce que la pomme de terre soit tendre.
+    minuteur: 1200
+  - titre: Mixer et rectifier
+    texte: Mixer le potage. Assaisonner de sel et de poivre. S'il reste trop amer, ajouter un peu de crème ou une pincée de sucre.
+  - titre: Servir
+    texte: Servir chaud, avec un filet de crème si désiré.
