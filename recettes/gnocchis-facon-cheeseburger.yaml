@@ -1,0 +1,40 @@
+titre: Gnocchis façon cheeseburger
+categorie: plats-principaux
+portions: 4
+temps: { preparation: 15, cuisson: 25 }
+tags: [gnocchis, bœuf, fromage, one-pot]
+materiel: [grande poêle]
+
+ingredients:
+  - { id: gnocchis, nom: gnocchis de pommes de terre, quantite: 500, unite: g }
+  - { id: huile, nom: huile, quantite: 1, unite: cs }
+  - { id: hache, nom: hachis de bœuf, quantite: 400, unite: g }
+  - { id: oignon, nom: oignon, quantite: 1, note: émincé }
+  - { id: ail, nom: gousses d'ail, quantite: 2, note: hachées }
+  - { id: tomates, nom: tomates concassées en boîte, quantite: 400, unite: g, note: ou 2 à 3 tomates fraîches en dés }
+  - { id: ketchup, nom: ketchup, quantite: 1, unite: cs }
+  - { id: moutarde, nom: moutarde, quantite: 1, unite: cc }
+  - { id: creme, nom: crème liquide, quantite: 150, unite: ml }
+  - { id: cheddar, nom: cheddar, quantite: 150, unite: g, note: "coupé en cubes d'environ 1 cm" }
+  - { id: sel, nom: sel }
+  - { id: poivre, nom: poivre }
+  - { id: cornichons, nom: cornichons, note: "hachés, pour le service" }
+
+etapes:
+  - titre: Cuire les gnocchis
+    texte: Faire cuire {gnocchis} de gnocchis dans une grande casserole d'eau bouillante salée jusqu'à ce qu'ils remontent à la surface. Les égoutter soigneusement.
+    minuteur: 120
+  - titre: Poêler les gnocchis
+    texte: Chauffer {huile} d'huile dans une grande poêle à feu vif. Y étaler les gnocchis égouttés en une seule couche et les laisser dorer sans trop remuer. Les réserver dans un plat.
+    minuteur: 180
+  - titre: Dorer la viande
+    texte: Dans la même poêle, faire revenir {hache} de hachis de bœuf avec {oignon} oignon émincé, en émiettant bien la viande, jusqu'à ce qu'elle soit dorée et l'oignon fondant. Ajouter {ail} gousses d'ail hachées et cuire encore une trentaine de secondes.
+  - titre: Monter la sauce
+    texte: Ajouter {tomates} de tomates concassées, {ketchup} de ketchup et {moutarde} de moutarde. Saler, poivrer et laisser réduire quelques minutes à feu moyen.
+    minuteur: 180
+  - titre: Réunir
+    texte: Remettre les gnocchis dorés dans la poêle et mélanger une minute pour qu'ils s'imprègnent de sauce.
+  - titre: Lier à la crème et au cheddar
+    texte: Retirer la poêle du feu. Verser {creme} de crème liquide et ajouter {cheddar} de cheddar en cubes. Remuer jusqu'à ce que le fromage soit entièrement fondu dans la sauce. Servir aussitôt, parsemé de cornichons hachés.
+
+notes: Reconstitution d'une recette vue en story Instagram, dans l'esprit des « cheeseburger gnocchi » américains. Les gnocchis doivent être bien égouttés et la poêle large pour qu'ils dorent au lieu de cuire à la vapeur. Si le cheddar fait des fils au lieu de fondre dans la sauce, délayer une pointe de maïzena dans la crème avant de l'ajouter.
