@@ -1,0 +1,72 @@
+titre: Česnečka crémeuse — soupe à l'ail tchèque
+categorie: plats-principaux
+portions: 3
+temps:
+  preparation: 20
+  cuisson: 55
+tags: [potage, soupe, ail, velouté, oignons, tchèque]
+materiel: [cocotte, mixeur plongeant]
+
+ingredients:
+  - { id: oignons, nom: oignons jaunes, quantite: 750, unite: g, note: émincés }
+  - { id: beurre, nom: beurre, quantite: 30, unite: g }
+  - { id: pdt, nom: pommes de terre à chair farineuse, quantite: 600, unite: g, note: 'type bintje, en cubes de 2 cm' }
+  - { id: bouillon, nom: bouillon de volaille, quantite: 1100, unite: ml }
+  - { id: carvi, nom: graines de carvi, quantite: 1.5, unite: cc, note: 'écrasées, ou du cumin en graines' }
+  - { id: yaourt, nom: yaourt grec, quantite: 150, unite: g }
+  - { id: ail, nom: gousses d'ail, quantite: 10, note: écrasées au presse-ail }
+  - { id: marjolaine, nom: marjolaine séchée, quantite: 1, unite: cc }
+  - { id: sel, nom: sel, quantite: 1, unite: cc }
+  - { id: poivre, nom: poivre blanc, quantite: 0.5, unite: cc }
+  - { id: lardons, nom: lardons fumés, quantite: 150, unite: g, groupe: Garniture }
+  - { id: pain, nom: pain rassis, quantite: 100, unite: g, groupe: Garniture, note: en dés }
+  - { id: fromage, nom: fromage vieux râpé, quantite: 120, unite: g, groupe: Garniture, note: 'gouda vieux ou emmental' }
+
+etapes:
+  - titre: Suer les oignons
+    texte: "Faire fondre {beurre} de beurre dans une cocotte. Ajouter {oignons} d'oignons émincés, une pincée de sel, couvrir et laisser suer à feu doux en remuant toutes les 5 à 10 minutes. Les oignons doivent devenir translucides et fondants sans prendre la moindre couleur : c'est ce qui garde la soupe blanche."
+    minuteur: 1500
+  - titre: Cuire les pommes de terre
+    texte: Ajouter {pdt} de pommes de terre en cubes, {carvi} de carvi écrasé, {bouillon} de bouillon, {sel} de sel et {poivre} de poivre blanc. Porter à ébullition, puis baisser à frémissement et cuire jusqu'à ce que les pommes de terre s'écrasent sans résistance.
+    minuteur: 1200
+  - titre: Mixer
+    texte: Mixer au mixeur plongeant jusqu'à obtenir une texture parfaitement lisse, sans grain.
+  - titre: Préparer la garniture
+    texte: Pendant la cuisson, faire rissoler {lardons} de lardons à sec dans une poêle jusqu'à ce qu'ils soient dorés, puis les réserver. Dans la graisse rendue, faire dorer {pain} de pain en dés en remuant, jusqu'à ce qu'ils soient bien croustillants.
+    minuteur: 420
+  - titre: Incorporer le yaourt
+    texte: Couper le feu. Mettre {yaourt} de yaourt grec dans un bol et y incorporer petit à petit quelques louches de soupe chaude en fouettant, pour le tempérer. Reverser le mélange dans la cocotte en remuant. Ne plus chauffer. Détendre avec un fond de bouillon si la soupe est trop épaisse.
+  - titre: Ajouter l'ail hors du feu
+    texte: "Incorporer {ail} d'ail écrasé et {marjolaine} de marjolaine. Goûter et saler en dernier : l'acidité du yaourt fait ressortir le sel. Ne plus jamais chauffer après cette étape, sous peine de perdre tout le mordant de l'ail."
+  - titre: Servir
+    texte: Répartir dans les bols et garnir des lardons réservés, des croûtons et du fromage râpé par-dessus.
+
+notes: |
+  Variante à la crème : remplacer le yaourt grec par le même poids de crème
+  entière à 35 %, incorporée directement après le mixage, puis réchauffer sans
+  jamais faire bouillir. La crème allégée tient mal à la chaleur.
+
+  Le yaourt caille s'il est jeté directement dans la soupe chaude : le
+  tempérage de l'étape 5 n'est pas facultatif.
+
+  Contenance : compter environ 1 litre de cocotte par portion. Les oignons crus
+  montent haut au départ et retombent de moitié après dix minutes.
+
+  Congélation : congeler après le mixage, avant le yaourt et l'ail. À la
+  décongélation, réchauffer, couper le feu, incorporer le yaourt tempéré, puis
+  l'ail et la marjolaine frais — sinon le goût d'ail disparaît complètement.
+
+  Réchauffage : au micro-ondes à puissance moyenne (600 W) en remuant à
+  mi-parcours, jamais à pleine puissance, pour que le yaourt ne tranche pas. La
+  soupe épaissit au frais : la détendre avec un peu de bouillon. Râper une
+  gousse d'ail fraîche dans le bol après réchauffage relance le mordant perdu.
+  Trois jours au réfrigérateur au maximum, dans un contenant fermé.
+
+  Service en miche de pain : un petit pain rond de 15 cm par personne, évidé et
+  passé 5 minutes au four à 180 °C pour qu'il tienne au liquide.
+
+  Pour un ail plus mordant, garder quelques gousses à râper directement dans
+  les bols au moment de servir.
+
+  Variante œuf : casser un œuf par bol dans la soupe frémissante juste avant
+  l'incorporation du yaourt, laisser prendre 3 minutes.
